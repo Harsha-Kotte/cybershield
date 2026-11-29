@@ -1,0 +1,2737 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>CyberShield Lite — Intelligent Scam & Phishing Protection</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet">
+  
+  <style>
+    /* ==========================================================================
+       DESIGN TOKENS & RESET
+       ========================================================================== */
+    :root {
+      --bg-midnight: #070B14;
+      --bg-surface-1: #0C1322;
+      --bg-surface-2: #121C33;
+      --bg-surface-3: #182544;
+      --bg-card: rgba(18, 28, 51, 0.7);
+      
+      --cyan-bright: #22D3EE;
+      --cyan-primary: #06B6D4;
+      --blue-primary: #3B82F6;
+      --blue-glow: rgba(59, 130, 246, 0.25);
+      --teal-accent: #14B8A6;
+
+      --risk-low: #10B981;
+      --risk-low-bg: rgba(16, 185, 129, 0.12);
+      --risk-low-border: rgba(16, 185, 129, 0.35);
+
+      --risk-med: #F59E0B;
+      --risk-med-bg: rgba(245, 158, 11, 0.12);
+      --risk-med-border: rgba(245, 158, 11, 0.35);
+
+      --risk-high: #EF4444;
+      --risk-high-bg: rgba(239, 68, 68, 0.12);
+      --risk-high-border: rgba(239, 68, 68, 0.35);
+
+      --text-main: #F1F5F9;
+      --text-muted: #94A3B8;
+      --text-subtle: #64748B;
+      --border-subtle: rgba(148, 163, 184, 0.12);
+      --border-focus: rgba(34, 211, 238, 0.5);
+
+      --radius-sm: 8px;
+      --radius-md: 12px;
+      --radius-lg: 18px;
+      --radius-xl: 24px;
+      
+      --font-sans: 'Plus Jakarta Sans', system-ui, -apple-system, sans-serif;
+      --font-mono: 'JetBrains Mono', monospace;
+    }
+
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+
+    html {
+      scroll-behavior: smooth;
+      color-scheme: dark;
+    }
+
+    body {
+      background-color: var(--bg-midnight);
+      color: var(--text-main);
+      font-family: var(--font-sans);
+      line-height: 1.6;
+      min-height: 100vh;
+      overflow-x: hidden;
+      background-image: 
+        radial-gradient(ellipse 80% 50% at 50% -20%, rgba(14, 165, 233, 0.15), transparent),
+        radial-gradient(circle 600px at 85% 30%, rgba(59, 130, 246, 0.08), transparent),
+        radial-gradient(circle 500px at 15% 70%, rgba(20, 184, 166, 0.06), transparent);
+      background-attachment: fixed;
+    }
+
+    /* Container */
+    .container {
+      width: 100%;
+      max-width: 1180px;
+      margin: 0 auto;
+      padding: 0 24px;
+    }
+
+    /* ==========================================================================
+       NAVIGATION BAR
+       ========================================================================== */
+    .navbar {
+      position: sticky;
+      top: 0;
+      z-index: 100;
+      backdrop-filter: blur(16px);
+      -webkit-backdrop-filter: blur(16px);
+      background: rgba(7, 11, 20, 0.75);
+      border-bottom: 1px solid var(--border-subtle);
+      transition: background 0.3s ease;
+    }
+
+    .nav-content {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      height: 72px;
+    }
+
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      text-decoration: none;
+      color: var(--text-main);
+    }
+
+    .brand-icon {
+      width: 38px;
+      height: 38px;
+      border-radius: var(--radius-sm);
+      background: linear-gradient(135deg, rgba(6, 182, 212, 0.2), rgba(59, 130, 246, 0.3));
+      border: 1px solid rgba(34, 211, 238, 0.3);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      box-shadow: 0 0 16px rgba(6, 182, 212, 0.2);
+    }
+
+    .brand-title {
+      font-size: 1.15rem;
+      font-weight: 700;
+      letter-spacing: -0.02em;
+      display: flex;
+      align-items: center;
+      gap: 6px;
+    }
+
+    .brand-title span {
+      background: linear-gradient(135deg, #22D3EE, #60A5FA);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+    }
+
+    .brand-badge {
+      font-size: 0.65rem;
+      font-weight: 600;
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+      padding: 2px 7px;
+      border-radius: 999px;
+      background: rgba(148, 163, 184, 0.12);
+      color: var(--text-muted);
+      border: 1px solid var(--border-subtle);
+    }
+
+    .nav-links {
+      display: flex;
+      align-items: center;
+      gap: 28px;
+      list-style: none;
+    }
+
+    .nav-link {
+      text-decoration: none;
+      color: var(--text-muted);
+      font-size: 0.92rem;
+      font-weight: 500;
+      transition: color 0.2s ease;
+      position: relative;
+    }
+
+    .nav-link:hover, .nav-link.active {
+      color: var(--text-main);
+    }
+
+    .nav-status {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      padding: 6px 14px;
+      border-radius: 999px;
+      background: rgba(16, 185, 129, 0.08);
+      border: 1px solid rgba(16, 185, 129, 0.25);
+      font-size: 0.8rem;
+      font-weight: 600;
+      color: #34D399;
+    }
+
+    .status-dot {
+      width: 7px;
+      height: 7px;
+      border-radius: 50%;
+      background: #10B981;
+      box-shadow: 0 0 8px #10B981;
+      animation: pulse-dot 2s infinite;
+    }
+
+    @keyframes pulse-dot {
+      0%, 100% { opacity: 1; transform: scale(1); }
+      50% { opacity: 0.4; transform: scale(0.9); }
+    }
+
+    .menu-toggle {
+      display: none;
+      background: transparent;
+      border: none;
+      color: var(--text-main);
+      cursor: pointer;
+      padding: 6px;
+    }
+
+    /* ==========================================================================
+       HERO SECTION
+       ========================================================================== */
+    .hero {
+      padding: 80px 0 60px;
+      position: relative;
+    }
+
+    .hero-grid {
+      display: grid;
+      grid-template-columns: 1.15fr 0.85fr;
+      align-items: center;
+      gap: 48px;
+    }
+
+    .hero-tag {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      padding: 6px 14px;
+      border-radius: 999px;
+      background: rgba(6, 182, 212, 0.1);
+      border: 1px solid rgba(34, 211, 238, 0.25);
+      color: var(--cyan-bright);
+      font-size: 0.82rem;
+      font-weight: 600;
+      letter-spacing: 0.02em;
+      margin-bottom: 24px;
+    }
+
+    .hero-title {
+      font-size: 3.25rem;
+      font-weight: 800;
+      line-height: 1.12;
+      letter-spacing: -0.03em;
+      margin-bottom: 20px;
+    }
+
+    .hero-title .gradient-text {
+      background: linear-gradient(135deg, #FFFFFF 30%, #93C5FD 70%, #22D3EE 100%);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+    }
+
+    .hero-lead {
+      font-size: 1.12rem;
+      color: var(--text-muted);
+      line-height: 1.65;
+      margin-bottom: 32px;
+      max-width: 520px;
+    }
+
+    .hero-actions {
+      display: flex;
+      align-items: center;
+      gap: 16px;
+      flex-wrap: wrap;
+    }
+
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      font-family: var(--font-sans);
+      font-size: 0.95rem;
+      font-weight: 600;
+      padding: 13px 26px;
+      border-radius: var(--radius-md);
+      cursor: pointer;
+      text-decoration: none;
+      transition: all 0.25s cubic-bezier(0.16, 1, 0.3, 1);
+      border: none;
+    }
+
+    .btn-primary {
+      background: linear-gradient(135deg, #06B6D4, #2563EB);
+      color: #FFFFFF;
+      box-shadow: 0 4px 20px rgba(6, 182, 212, 0.3);
+    }
+
+    .btn-primary:hover {
+      box-shadow: 0 6px 28px rgba(6, 182, 212, 0.5);
+      transform: translateY(-2px);
+    }
+
+    .btn-secondary {
+      background: rgba(18, 28, 51, 0.8);
+      color: var(--text-main);
+      border: 1px solid var(--border-subtle);
+    }
+
+    .btn-secondary:hover {
+      background: rgba(24, 37, 68, 0.9);
+      border-color: rgba(148, 163, 184, 0.3);
+      transform: translateY(-2px);
+    }
+
+    /* Hero Visual Graphics */
+    .hero-visual {
+      position: relative;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .visual-card {
+      position: relative;
+      width: 100%;
+      max-width: 440px;
+      aspect-ratio: 1 / 0.95;
+      background: linear-gradient(160deg, rgba(18, 28, 51, 0.9), rgba(12, 19, 34, 0.95));
+      border: 1px solid rgba(56, 189, 248, 0.2);
+      border-radius: var(--radius-xl);
+      padding: 28px;
+      box-shadow: 0 20px 50px rgba(0, 0, 0, 0.5), inset 0 1px 0 rgba(255, 255, 255, 0.08);
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      overflow: hidden;
+    }
+
+    .visual-card::before {
+      content: '';
+      position: absolute;
+      top: -120px;
+      right: -120px;
+      width: 260px;
+      height: 260px;
+      border-radius: 50%;
+      background: radial-gradient(circle, rgba(34, 211, 238, 0.15), transparent 70%);
+      pointer-events: none;
+    }
+
+    .visual-header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+    }
+
+    .visual-badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      font-size: 0.72rem;
+      font-weight: 700;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      color: var(--cyan-bright);
+      padding: 4px 10px;
+      background: rgba(6, 182, 212, 0.12);
+      border-radius: 6px;
+    }
+
+    .threat-streams {
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+      margin: 20px 0;
+    }
+
+    .stream-item {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 12px 14px;
+      border-radius: var(--radius-md);
+      background: rgba(7, 11, 20, 0.6);
+      border: 1px solid rgba(148, 163, 184, 0.08);
+      font-size: 0.82rem;
+    }
+
+    .stream-meta {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .stream-icon {
+      width: 28px;
+      height: 28px;
+      border-radius: 6px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      background: rgba(59, 130, 246, 0.15);
+      color: #60A5FA;
+    }
+
+    .stream-icon.url {
+      background: rgba(6, 182, 212, 0.15);
+      color: var(--cyan-bright);
+    }
+
+    .stream-title {
+      font-weight: 600;
+      color: var(--text-main);
+    }
+
+    .stream-status {
+      font-size: 0.74rem;
+      font-family: var(--font-mono);
+      font-weight: 600;
+      padding: 2px 8px;
+      border-radius: 4px;
+    }
+
+    .stream-status.active {
+      background: rgba(16, 185, 129, 0.15);
+      color: #34D399;
+    }
+
+    .visual-footer-stats {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 12px;
+      padding-top: 16px;
+      border-top: 1px solid var(--border-subtle);
+    }
+
+    .stat-label {
+      font-size: 0.72rem;
+      color: var(--text-subtle);
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+      margin-bottom: 4px;
+    }
+
+    .stat-value {
+      font-size: 0.95rem;
+      font-weight: 700;
+      color: var(--text-main);
+      display: flex;
+      align-items: center;
+      gap: 6px;
+    }
+
+    /* ==========================================================================
+       ANALYSIS WORKSPACE
+       ========================================================================== */
+    .workspace-section {
+      padding: 60px 0 100px;
+      position: relative;
+    }
+
+    .section-header {
+      text-align: center;
+      max-width: 680px;
+      margin: 0 auto 48px;
+    }
+
+    .section-eyebrow {
+      font-size: 0.8rem;
+      font-weight: 700;
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+      color: var(--cyan-bright);
+      margin-bottom: 12px;
+    }
+
+    .section-title {
+      font-size: 2.35rem;
+      font-weight: 800;
+      letter-spacing: -0.025em;
+      margin-bottom: 14px;
+    }
+
+    .section-desc {
+      color: var(--text-muted);
+      font-size: 1.05rem;
+    }
+
+    /* Workspace Card */
+    .workspace-card {
+      background: linear-gradient(165deg, rgba(18, 28, 51, 0.85), rgba(10, 16, 29, 0.95));
+      border: 1px solid rgba(56, 189, 248, 0.2);
+      border-radius: var(--radius-xl);
+      box-shadow: 0 24px 60px rgba(0, 0, 0, 0.45);
+      backdrop-filter: blur(20px);
+      overflow: hidden;
+    }
+
+    /* Tab Controls */
+    .tab-nav {
+      display: flex;
+      background: rgba(7, 11, 20, 0.6);
+      border-bottom: 1px solid var(--border-subtle);
+      padding: 6px;
+      gap: 6px;
+    }
+
+    .tab-btn {
+      flex: 1;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 10px;
+      padding: 16px 20px;
+      border: none;
+      background: transparent;
+      color: var(--text-muted);
+      font-family: var(--font-sans);
+      font-size: 0.95rem;
+      font-weight: 600;
+      border-radius: var(--radius-md);
+      cursor: pointer;
+      transition: all 0.2s ease;
+    }
+
+    .tab-btn:hover {
+      color: var(--text-main);
+      background: rgba(255, 255, 255, 0.03);
+    }
+
+    .tab-btn.active {
+      background: var(--bg-surface-2);
+      color: var(--cyan-bright);
+      box-shadow: 0 2px 10px rgba(0, 0, 0, 0.3), inset 0 1px 0 rgba(255, 255, 255, 0.08);
+    }
+
+    .tab-btn svg {
+      transition: transform 0.2s ease;
+    }
+
+    .tab-btn.active svg {
+      transform: scale(1.1);
+    }
+
+    /* Tab Panels */
+    .tab-panel {
+      display: none;
+      padding: 36px 36px 40px;
+    }
+
+    .tab-panel.active {
+      display: block;
+      animation: fadeIn 0.25s ease-out;
+    }
+
+    @keyframes fadeIn {
+      from { opacity: 0; transform: translateY(6px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    /* Form Inputs */
+    .form-group {
+      margin-bottom: 24px;
+    }
+
+    .form-label-row {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 10px;
+    }
+
+    .form-label {
+      font-size: 0.9rem;
+      font-weight: 600;
+      color: var(--text-main);
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .form-counter {
+      font-size: 0.78rem;
+      color: var(--text-subtle);
+      font-family: var(--font-mono);
+    }
+
+    .textarea-wrapper, .input-wrapper {
+      position: relative;
+    }
+
+    .form-textarea {
+      width: 100%;
+      min-height: 140px;
+      padding: 16px 18px;
+      background: rgba(7, 11, 20, 0.75);
+      border: 1px solid var(--border-subtle);
+      border-radius: var(--radius-md);
+      color: var(--text-main);
+      font-family: var(--font-sans);
+      font-size: 0.96rem;
+      line-height: 1.6;
+      resize: vertical;
+      outline: none;
+      transition: border-color 0.2s ease, box-shadow 0.2s ease;
+    }
+
+    .form-textarea:focus, .form-input:focus {
+      border-color: var(--border-focus);
+      box-shadow: 0 0 0 3px rgba(6, 182, 212, 0.15);
+    }
+
+    .form-input {
+      width: 100%;
+      padding: 15px 18px 15px 44px;
+      background: rgba(7, 11, 20, 0.75);
+      border: 1px solid var(--border-subtle);
+      border-radius: var(--radius-md);
+      color: var(--text-main);
+      font-family: var(--font-mono);
+      font-size: 0.92rem;
+      outline: none;
+      transition: border-color 0.2s ease, box-shadow 0.2s ease;
+    }
+
+    .input-icon {
+      position: absolute;
+      left: 16px;
+      top: 50%;
+      transform: translateY(-50%);
+      color: var(--text-subtle);
+      pointer-events: none;
+    }
+
+    /* Example Chips */
+    .example-pills {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      flex-wrap: wrap;
+      margin-top: 12px;
+    }
+
+    .pill-label {
+      font-size: 0.75rem;
+      font-weight: 600;
+      color: var(--text-subtle);
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+    }
+
+    .pill-btn {
+      background: rgba(148, 163, 184, 0.08);
+      border: 1px solid var(--border-subtle);
+      border-radius: 999px;
+      padding: 4px 12px;
+      color: var(--text-muted);
+      font-size: 0.78rem;
+      font-weight: 500;
+      cursor: pointer;
+      transition: all 0.2s ease;
+    }
+
+    .pill-btn:hover {
+      background: rgba(6, 182, 212, 0.12);
+      border-color: rgba(34, 211, 238, 0.3);
+      color: var(--cyan-bright);
+    }
+
+    .form-footer {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding-top: 12px;
+    }
+
+    .offline-notice {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      font-size: 0.8rem;
+      color: var(--text-subtle);
+    }
+
+    .offline-notice svg {
+      color: var(--teal-accent);
+    }
+
+    /* Action button with loading state */
+    .btn-analyze {
+      min-width: 170px;
+      position: relative;
+    }
+
+    .btn-analyze.loading {
+      pointer-events: none;
+      color: transparent !important;
+    }
+
+    .btn-analyze.loading .spinner {
+      display: block;
+    }
+
+    .spinner {
+      display: none;
+      position: absolute;
+      width: 20px;
+      height: 20px;
+      border: 2px solid rgba(255, 255, 255, 0.3);
+      border-radius: 50%;
+      border-top-color: #FFFFFF;
+      animation: spin 0.8s linear infinite;
+    }
+
+    @keyframes spin {
+      to { transform: rotate(360deg); }
+    }
+
+    /* Input Error State */
+    .input-error-msg {
+      display: none;
+      color: #F87171;
+      font-size: 0.82rem;
+      margin-top: 8px;
+    }
+
+    .input-error-msg.visible {
+      display: block;
+    }
+
+    /* ==========================================================================
+       RESULTS SECTION
+       ========================================================================== */
+    .results-wrapper {
+      margin-top: 36px;
+      display: none;
+    }
+
+    .results-wrapper.visible {
+      display: block;
+      animation: slideUp 0.35s cubic-bezier(0.16, 1, 0.3, 1);
+    }
+
+    @keyframes slideUp {
+      from { opacity: 0; transform: translateY(16px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    .results-card {
+      background: linear-gradient(165deg, rgba(18, 28, 51, 0.95), rgba(8, 14, 25, 0.98));
+      border: 1px solid rgba(56, 189, 248, 0.25);
+      border-radius: var(--radius-xl);
+      padding: 36px;
+      box-shadow: 0 20px 60px rgba(0, 0, 0, 0.6);
+      position: relative;
+    }
+
+    /* Result Header Grid: Score Meter & Summary */
+    .result-summary-grid {
+      display: grid;
+      grid-template-columns: 240px 1fr;
+      gap: 36px;
+      align-items: center;
+      padding-bottom: 32px;
+      border-bottom: 1px solid var(--border-subtle);
+    }
+
+    /* Circular Score Gauge */
+    .score-gauge-box {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      position: relative;
+    }
+
+    .gauge-svg {
+      width: 170px;
+      height: 170px;
+      transform: rotate(-90deg);
+    }
+
+    .gauge-bg {
+      fill: none;
+      stroke: rgba(148, 163, 184, 0.12);
+      stroke-width: 12;
+    }
+
+    .gauge-progress {
+      fill: none;
+      stroke: var(--risk-low);
+      stroke-width: 12;
+      stroke-linecap: round;
+      stroke-dasharray: 440;
+      stroke-dashoffset: 440;
+      transition: stroke-dashoffset 1s cubic-bezier(0.16, 1, 0.3, 1), stroke 0.4s ease;
+    }
+
+    .gauge-text-group {
+      position: absolute;
+      top: 50%;
+      left: 50%;
+      transform: translate(-50%, -50%);
+      text-align: center;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+    }
+
+    .score-number {
+      font-size: 2.75rem;
+      font-weight: 800;
+      line-height: 1;
+      font-family: var(--font-sans);
+      letter-spacing: -0.04em;
+      color: var(--text-main);
+    }
+
+    .score-max {
+      font-size: 0.85rem;
+      color: var(--text-subtle);
+      font-weight: 600;
+      margin-top: 2px;
+    }
+
+    /* Summary Details */
+    .summary-text-box {
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+    }
+
+    .category-badge-row {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+    }
+
+    .category-badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      padding: 6px 16px;
+      border-radius: 999px;
+      font-size: 0.92rem;
+      font-weight: 700;
+      letter-spacing: 0.02em;
+    }
+
+    .category-badge.low {
+      background: var(--risk-low-bg);
+      color: var(--risk-low);
+      border: 1px solid var(--risk-low-border);
+    }
+
+    .category-badge.medium {
+      background: var(--risk-med-bg);
+      color: var(--risk-med);
+      border: 1px solid var(--risk-med-border);
+    }
+
+    .category-badge.high {
+      background: var(--risk-high-bg);
+      color: var(--risk-high);
+      border: 1px solid var(--risk-high-border);
+    }
+
+    .mode-label {
+      font-size: 0.82rem;
+      color: var(--text-subtle);
+      font-family: var(--font-mono);
+    }
+
+    .result-headline {
+      font-size: 1.55rem;
+      font-weight: 700;
+      color: var(--text-main);
+      line-height: 1.25;
+    }
+
+    .result-disclaimer {
+      font-size: 0.84rem;
+      color: var(--text-muted);
+      line-height: 1.5;
+    }
+
+    /* Evidence & Reasons Section */
+    .results-section-title {
+      font-size: 1.05rem;
+      font-weight: 700;
+      color: var(--text-main);
+      margin: 28px 0 16px;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .reasons-list {
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+
+    .reason-item {
+      display: flex;
+      align-items: flex-start;
+      gap: 12px;
+      padding: 12px 16px;
+      border-radius: var(--radius-md);
+      background: rgba(7, 11, 20, 0.5);
+      border: 1px solid var(--border-subtle);
+      font-size: 0.92rem;
+      color: var(--text-main);
+    }
+
+    .reason-icon {
+      flex-shrink: 0;
+      margin-top: 2px;
+      color: #FBBF24;
+    }
+
+    .reason-item.safe .reason-icon {
+      color: #34D399;
+    }
+
+    /* Recommendations Section */
+    .recommendations-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+      gap: 14px;
+    }
+
+    .rec-card {
+      padding: 16px 18px;
+      border-radius: var(--radius-md);
+      background: rgba(14, 23, 42, 0.6);
+      border: 1px solid var(--border-subtle);
+      font-size: 0.88rem;
+      line-height: 1.5;
+      color: #E2E8F0;
+      display: flex;
+      gap: 12px;
+    }
+
+    .rec-card.helpline {
+      background: rgba(6, 182, 212, 0.08);
+      border-color: rgba(34, 211, 238, 0.25);
+      grid-column: 1 / -1;
+    }
+
+    .rec-icon {
+      flex-shrink: 0;
+      color: var(--cyan-bright);
+      margin-top: 2px;
+    }
+
+    /* Deep Dives (Message & URL telemetry) */
+    .telemetry-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 20px;
+      margin-top: 28px;
+      padding-top: 24px;
+      border-top: 1px solid var(--border-subtle);
+    }
+
+    .telemetry-card {
+      background: rgba(7, 11, 20, 0.5);
+      border: 1px solid var(--border-subtle);
+      border-radius: var(--radius-md);
+      padding: 20px;
+    }
+
+    .telemetry-card.full-width {
+      grid-column: 1 / -1;
+    }
+
+    .telemetry-title {
+      font-size: 0.85rem;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+      color: var(--text-muted);
+      margin-bottom: 14px;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .metric-row {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding: 6px 0;
+      font-size: 0.84rem;
+      border-bottom: 1px dashed rgba(148, 163, 184, 0.1);
+    }
+
+    .metric-row:last-child {
+      border-bottom: none;
+    }
+
+    .metric-name {
+      color: var(--text-subtle);
+    }
+
+    .metric-val {
+      font-family: var(--font-mono);
+      font-weight: 600;
+      color: var(--text-main);
+    }
+
+    .tag-chips {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+      margin-top: 10px;
+    }
+
+    .tag-chip {
+      font-family: var(--font-mono);
+      font-size: 0.74rem;
+      padding: 2px 8px;
+      border-radius: 4px;
+      background: rgba(59, 130, 246, 0.12);
+      color: #93C5FD;
+      border: 1px solid rgba(59, 130, 246, 0.2);
+    }
+
+    .results-action-row {
+      display: flex;
+      justify-content: flex-end;
+      margin-top: 32px;
+    }
+
+    /* ==========================================================================
+       AWARENESS SECTION
+       ========================================================================== */
+    .awareness-section {
+      padding: 80px 0 100px;
+      border-top: 1px solid var(--border-subtle);
+      position: relative;
+    }
+
+    .awareness-wrapper {
+      display: flex;
+      flex-direction: column;
+      gap: 36px;
+    }
+
+    /* Emergency Reporting Card (Topic E) */
+    .emergency-report-card {
+      background: linear-gradient(145deg, rgba(14, 26, 49, 0.95), rgba(8, 14, 25, 0.98));
+      border: 1px solid rgba(239, 68, 68, 0.4);
+      border-radius: var(--radius-xl);
+      padding: 36px 40px;
+      box-shadow: 0 16px 40px rgba(0, 0, 0, 0.5), 0 0 24px rgba(239, 68, 68, 0.12);
+      position: relative;
+      overflow: hidden;
+    }
+
+    .emergency-report-card::before {
+      content: '';
+      position: absolute;
+      top: -100px;
+      right: -100px;
+      width: 250px;
+      height: 250px;
+      border-radius: 50%;
+      background: radial-gradient(circle, rgba(239, 68, 68, 0.15), transparent 70%);
+      pointer-events: none;
+    }
+
+    .emergency-grid {
+      display: grid;
+      grid-template-columns: 1.35fr 0.65fr;
+      gap: 36px;
+      align-items: center;
+    }
+
+    .emergency-badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      font-size: 0.74rem;
+      font-weight: 700;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      color: #FCA5A5;
+      background: rgba(239, 68, 68, 0.15);
+      border: 1px solid rgba(239, 68, 68, 0.35);
+      padding: 4px 12px;
+      border-radius: 999px;
+      margin-bottom: 14px;
+    }
+
+    .emergency-badge .pulse-red {
+      width: 8px;
+      height: 8px;
+      border-radius: 50%;
+      background: #EF4444;
+      box-shadow: 0 0 8px #EF4444;
+      animation: pulse-dot 1.5s infinite;
+    }
+
+    .emergency-title {
+      font-size: 1.85rem;
+      font-weight: 800;
+      letter-spacing: -0.02em;
+      color: #FFFFFF;
+      margin-bottom: 12px;
+      line-height: 1.2;
+    }
+
+    .emergency-desc {
+      color: #CBD5E1;
+      font-size: 0.95rem;
+      line-height: 1.6;
+      margin-bottom: 16px;
+    }
+
+    .golden-hour-note {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      padding: 10px 14px;
+      background: rgba(245, 158, 11, 0.12);
+      border: 1px solid rgba(245, 158, 11, 0.3);
+      border-radius: var(--radius-sm);
+      font-size: 0.85rem;
+      color: #FCD34D;
+      font-weight: 500;
+    }
+
+    .emergency-actions-box {
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+      background: rgba(7, 11, 20, 0.65);
+      border: 1px solid rgba(148, 163, 184, 0.15);
+      border-radius: var(--radius-lg);
+      padding: 24px;
+    }
+
+    .helpline-dial-btn {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 12px;
+      background: linear-gradient(135deg, #EF4444, #DC2626);
+      color: #FFFFFF;
+      padding: 15px 22px;
+      border-radius: var(--radius-md);
+      font-weight: 700;
+      font-size: 1.15rem;
+      text-decoration: none;
+      box-shadow: 0 4px 20px rgba(239, 68, 68, 0.4);
+      transition: all 0.25s ease;
+    }
+
+    .helpline-dial-btn:hover {
+      transform: translateY(-2px);
+      box-shadow: 0 6px 28px rgba(239, 68, 68, 0.6);
+      background: linear-gradient(135deg, #DC2626, #B91C1C);
+    }
+
+    .helpline-portal-btn {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      background: rgba(18, 28, 51, 0.9);
+      color: var(--cyan-bright);
+      border: 1px solid rgba(34, 211, 238, 0.35);
+      padding: 13px 20px;
+      border-radius: var(--radius-md);
+      font-weight: 600;
+      font-size: 0.94rem;
+      text-decoration: none;
+      transition: all 0.25s ease;
+    }
+
+    .helpline-portal-btn:hover {
+      background: rgba(24, 37, 68, 0.95);
+      border-color: var(--cyan-bright);
+      transform: translateY(-2px);
+      box-shadow: 0 4px 16px rgba(6, 182, 212, 0.25);
+    }
+
+    .action-subtext {
+      text-align: center;
+      font-size: 0.74rem;
+      color: var(--text-subtle);
+      margin-top: 2px;
+    }
+
+    /* Accordion Topics List */
+    .topics-accordion {
+      display: flex;
+      flex-direction: column;
+      gap: 18px;
+    }
+
+    .topic-item {
+      background: linear-gradient(165deg, rgba(18, 28, 51, 0.8), rgba(10, 16, 29, 0.92));
+      border: 1px solid rgba(148, 163, 184, 0.12);
+      border-radius: var(--radius-lg);
+      overflow: hidden;
+      transition: border-color 0.25s ease, box-shadow 0.25s ease;
+    }
+
+    .topic-item:hover {
+      border-color: rgba(56, 189, 248, 0.25);
+    }
+
+    .topic-item.active {
+      border-color: rgba(34, 211, 238, 0.4);
+      box-shadow: 0 12px 32px rgba(0, 0, 0, 0.45);
+    }
+
+    .topic-header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 24px 28px;
+      cursor: pointer;
+      user-select: none;
+      gap: 16px;
+    }
+
+    .topic-header-left {
+      display: flex;
+      align-items: center;
+      gap: 18px;
+    }
+
+    .topic-icon {
+      width: 46px;
+      height: 46px;
+      border-radius: var(--radius-md);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+      background: rgba(6, 182, 212, 0.12);
+      color: var(--cyan-bright);
+      border: 1px solid rgba(34, 211, 238, 0.25);
+      transition: all 0.25s ease;
+    }
+
+    .topic-item.active .topic-icon {
+      background: linear-gradient(135deg, rgba(6, 182, 212, 0.2), rgba(59, 130, 246, 0.3));
+      border-color: var(--cyan-bright);
+      box-shadow: 0 0 14px rgba(6, 182, 212, 0.3);
+    }
+
+    .topic-title-group h3 {
+      font-size: 1.18rem;
+      font-weight: 700;
+      color: var(--text-main);
+      margin-bottom: 4px;
+    }
+
+    .topic-subtitle {
+      font-size: 0.86rem;
+      color: var(--text-muted);
+      line-height: 1.4;
+    }
+
+    .topic-badge {
+      display: inline-block;
+      font-size: 0.72rem;
+      font-weight: 600;
+      padding: 3px 10px;
+      border-radius: 999px;
+      margin-left: 8px;
+      background: rgba(148, 163, 184, 0.1);
+      color: var(--cyan-bright);
+      border: 1px solid var(--border-subtle);
+    }
+
+    .topic-chevron {
+      width: 22px;
+      height: 22px;
+      color: var(--text-muted);
+      transition: transform 0.3s cubic-bezier(0.16, 1, 0.3, 1), color 0.2s ease;
+      flex-shrink: 0;
+    }
+
+    .topic-item.active .topic-chevron {
+      transform: rotate(180deg);
+      color: var(--cyan-bright);
+    }
+
+    .topic-content {
+      display: none;
+      padding: 0 32px 32px;
+      border-top: 1px solid rgba(148, 163, 184, 0.08);
+      font-size: 0.94rem;
+      line-height: 1.65;
+      color: #CBD5E1;
+    }
+
+    .topic-item.active .topic-content {
+      display: block;
+      animation: fadeIn 0.25s ease-out;
+    }
+
+    .topic-content p {
+      margin-top: 18px;
+    }
+
+    /* Warning Callouts within Topics */
+    .alert-callout {
+      padding: 16px 20px;
+      border-radius: var(--radius-md);
+      margin: 20px 0;
+      display: flex;
+      gap: 14px;
+      align-items: flex-start;
+      font-size: 0.92rem;
+      line-height: 1.6;
+    }
+
+    .alert-callout.critical {
+      background: rgba(239, 68, 68, 0.12);
+      border: 1px solid rgba(239, 68, 68, 0.35);
+      color: #FECACA;
+    }
+
+    .alert-callout.critical strong {
+      color: #FFFFFF;
+    }
+
+    .alert-callout.info {
+      background: rgba(6, 182, 212, 0.1);
+      border: 1px solid rgba(34, 211, 238, 0.3);
+      color: #BAE6FD;
+    }
+
+    .alert-callout svg {
+      flex-shrink: 0;
+      margin-top: 3px;
+    }
+
+    /* Topic 2-column breakdown boxes */
+    .topic-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 20px;
+      margin-top: 20px;
+    }
+
+    .topic-box {
+      background: rgba(7, 11, 20, 0.65);
+      border: 1px solid var(--border-subtle);
+      border-radius: var(--radius-md);
+      padding: 20px 22px;
+    }
+
+    .topic-box-title {
+      font-size: 0.88rem;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+      margin-bottom: 12px;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .topic-box-title.warning {
+      color: #FBBF24;
+    }
+
+    .topic-box-title.action {
+      color: #34D399;
+    }
+
+    .topic-box-title.info {
+      color: var(--cyan-bright);
+    }
+
+    .topic-list {
+      list-style: none;
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+
+    .topic-list li {
+      position: relative;
+      padding-left: 20px;
+      font-size: 0.88rem;
+      color: #E2E8F0;
+      line-height: 1.5;
+    }
+
+    .topic-list li::before {
+      content: '•';
+      position: absolute;
+      left: 6px;
+      font-size: 1.1rem;
+      color: var(--cyan-bright);
+      line-height: 1;
+    }
+
+    .topic-list.warning li::before {
+      color: #FBBF24;
+    }
+
+    .topic-list.action li::before {
+      color: #34D399;
+    }
+
+    /* ==========================================================================
+       FOOTER
+       ========================================================================== */
+    .footer {
+      border-top: 1px solid var(--border-subtle);
+      padding: 48px 0 36px;
+      background: rgba(4, 7, 13, 0.8);
+      font-size: 0.86rem;
+      color: var(--text-muted);
+    }
+
+    .footer-content {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 20px;
+      margin-bottom: 24px;
+    }
+
+    .footer-disclaimer {
+      font-size: 0.78rem;
+      color: var(--text-subtle);
+      line-height: 1.6;
+      border-top: 1px solid rgba(148, 163, 184, 0.08);
+      padding-top: 20px;
+      text-align: center;
+    }
+
+    /* ==========================================================================
+       RESPONSIVE BREAKPOINTS
+       ========================================================================== */
+    @media (max-width: 900px) {
+      .hero-grid {
+        grid-template-columns: 1fr;
+        gap: 40px;
+      }
+      .hero-title {
+        font-size: 2.6rem;
+      }
+      .result-summary-grid {
+        grid-template-columns: 1fr;
+        text-align: center;
+        gap: 24px;
+      }
+      .category-badge-row {
+        justify-content: center;
+      }
+      .telemetry-grid {
+        grid-template-columns: 1fr;
+      }
+      .emergency-grid {
+        grid-template-columns: 1fr;
+        gap: 28px;
+      }
+      .topic-grid {
+        grid-template-columns: 1fr;
+      }
+    }
+
+    @media (max-width: 640px) {
+      .emergency-report-card {
+        padding: 24px 20px;
+      }
+      .emergency-title {
+        font-size: 1.45rem;
+      }
+      .topic-header {
+        padding: 18px 20px;
+      }
+      .topic-content {
+        padding: 0 20px 24px;
+      }
+      .topic-header-left {
+        gap: 12px;
+      }
+      .hero-title {
+        font-size: 2.1rem;
+      }
+      .tab-btn span {
+        display: none;
+      }
+      .tab-btn svg {
+        margin: 0;
+      }
+      .tab-panel {
+        padding: 24px 18px;
+      }
+      .results-card {
+        padding: 24px 18px;
+      }
+      .nav-links {
+        display: none;
+      }
+      .menu-toggle {
+        display: block;
+      }
+      .nav-links.mobile-open {
+        display: flex;
+        flex-direction: column;
+        position: absolute;
+        top: 72px;
+        left: 0;
+        width: 100%;
+        background: var(--bg-surface-1);
+        padding: 20px 24px;
+        border-bottom: 1px solid var(--border-subtle);
+      }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- ========================================================================
+       NAVIGATION BAR
+       ======================================================================== -->
+  <nav class="navbar">
+    <div class="container nav-content">
+      <a href="#" class="brand">
+        <div class="brand-icon">
+          <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" style="color:#22D3EE;">
+            <path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/>
+            <path d="m9 12 2 2 4-4"/>
+          </svg>
+        </div>
+        <div class="brand-title">
+          <span>CyberShield</span> Lite
+          <div class="brand-badge">SaaS v1.0</div>
+        </div>
+      </a>
+
+      <ul class="nav-links" id="navLinks">
+        <li><a href="#" class="nav-link active">Home</a></li>
+        <li><a href="#analyze" class="nav-link">Analyze</a></li>
+        <li><a href="#awareness" class="nav-link">Awareness</a></li>
+      </ul>
+
+      <div class="nav-status">
+        <div class="status-dot"></div>
+        <span>Protection Assistant</span>
+      </div>
+
+      <button class="menu-toggle" id="menuToggle" aria-label="Toggle navigation menu">
+        <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+          <line x1="3" y1="12" x2="21" y2="12"></line>
+          <line x1="3" y1="6" x2="21" y2="6"></line>
+          <line x1="3" y1="18" x2="21" y2="18"></line>
+        </svg>
+      </button>
+    </div>
+  </nav>
+
+  <!-- ========================================================================
+       HERO SECTION
+       ======================================================================== -->
+  <section class="hero">
+    <div class="container hero-grid">
+      <div class="hero-content">
+        <div class="hero-tag">
+          <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+            <circle cx="12" cy="12" r="10"></circle>
+            <line x1="12" y1="8" x2="12" y2="12"></line>
+            <line x1="12" y1="16" x2="12.01" y2="16"></line>
+          </svg>
+          Heuristic Cyber Threat Intelligence
+        </div>
+        <h1 class="hero-title">
+          Stay One Step Ahead of <span class="gradient-text">Online Scams.</span>
+        </h1>
+        <p class="hero-lead">
+          Analyze suspicious messages and links before they put your personal information or money at risk. Powered by explainable ML and multi-signal heuristic rules.
+        </p>
+        <div class="hero-actions">
+          <a href="#analyze" class="btn btn-primary">
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+              <circle cx="11" cy="11" r="8"></circle>
+              <line x1="21" y1="21" x2="16.65" y2="16.65"></line>
+            </svg>
+            Analyze Now
+          </a>
+          <a href="#awareness" class="btn btn-secondary">
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+              <path d="M2 3h6a4 4 0 0 1 4 4v14a3 3 0 0 0-3-3H2z"></path>
+              <path d="M22 3h-6a4 4 0 0 0-4 4v14a3 3 0 0 1 3-3h7z"></path>
+            </svg>
+            Learn to Stay Safe
+          </a>
+        </div>
+      </div>
+
+      <!-- Cybersecurity Shield Graphic -->
+      <div class="hero-visual">
+        <div class="visual-card">
+          <div class="visual-header">
+            <div class="visual-badge">Active Inspection Engine</div>
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#22D3EE" stroke-width="2">
+              <path d="M12 2v4M12 18v4M4.93 4.93l2.83 2.83M16.24 16.24l2.83 2.83M2 12h4M18 12h4M4.93 19.07l2.83-2.83M16.24 7.76l2.83-2.83"/>
+            </svg>
+          </div>
+
+          <div class="threat-streams">
+            <div class="stream-item">
+              <div class="stream-meta">
+                <div class="stream-icon">
+                  <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                    <path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"></path>
+                  </svg>
+                </div>
+                <div>
+                  <div class="stream-title">Message Analysis</div>
+                  <div style="font-size:0.73rem; color:var(--text-subtle);">TF-IDF + Rules + Multilingual</div>
+                </div>
+              </div>
+              <div class="stream-status active">STANDBY</div>
+            </div>
+
+            <div class="stream-item">
+              <div class="stream-meta">
+                <div class="stream-icon url">
+                  <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                    <path d="M10 13a5 5 0 0 0 7.54.54l3-3a5 5 0 0 0-7.07-7.07l-1.72 1.71"></path>
+                    <path d="M14 11a5 5 0 0 0-7.54-.54l-3 3a5 5 0 0 0 7.07 7.07l1.71-1.71"></path>
+                  </svg>
+                </div>
+                <div>
+                  <div class="stream-title">URL Inspection</div>
+                  <div style="font-size:0.73rem; color:var(--text-subtle);">Offline Domain Heuristics</div>
+                </div>
+              </div>
+              <div class="stream-status active">STANDBY</div>
+            </div>
+          </div>
+
+          <div class="visual-footer-stats">
+            <div>
+              <div class="stat-label">Privacy Guarantee</div>
+              <div class="stat-value">
+                <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="#34D399" stroke-width="2.5"><polyline points="20 6 9 17 4 12"/></svg>
+                Zero Storage
+              </div>
+            </div>
+            <div>
+              <div class="stat-label">URL Safety</div>
+              <div class="stat-value">
+                <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="#34D399" stroke-width="2.5"><polyline points="20 6 9 17 4 12"/></svg>
+                Never Visited
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ========================================================================
+       ANALYSIS WORKSPACE
+       ======================================================================== -->
+  <section class="workspace-section" id="analyze">
+    <div class="container">
+      <div class="section-header">
+        <div class="section-eyebrow">Threat Evaluation Workspace</div>
+        <h2 class="section-title">Evaluate Suspicious Communications</h2>
+        <p class="section-desc">
+          Paste an SMS message, input a web link, or analyze both simultaneously to compute a unified hybrid risk assessment.
+        </p>
+      </div>
+
+      <div class="workspace-card">
+        <!-- Tabs -->
+        <div class="tab-nav">
+          <button class="tab-btn active" data-tab="message">
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+              <path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"></path>
+            </svg>
+            <span>Message Analysis</span>
+          </button>
+          <button class="tab-btn" data-tab="url">
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+              <path d="M10 13a5 5 0 0 0 7.54.54l3-3a5 5 0 0 0-7.07-7.07l-1.72 1.71"></path>
+              <path d="M14 11a5 5 0 0 0-7.54-.54l-3 3a5 5 0 0 0 7.07 7.07l1.71-1.71"></path>
+            </svg>
+            <span>URL Analysis</span>
+          </button>
+          <button class="tab-btn" data-tab="combined">
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+              <polygon points="12 2 2 7 12 12 22 7 12 2"></polygon>
+              <polyline points="2 17 12 22 22 17"></polyline>
+              <polyline points="2 12 12 17 22 12"></polyline>
+            </svg>
+            <span>Combined Analysis</span>
+          </button>
+        </div>
+
+        <!-- TAB 1: MESSAGE ONLY -->
+        <div class="tab-panel active" id="tab-message">
+          <div class="form-group">
+            <div class="form-label-row">
+              <label class="form-label" for="msgInput">
+                Suspicious Message Text
+              </label>
+              <span class="form-counter" id="msgCounter">0 / 5000</span>
+            </div>
+            <div class="textarea-wrapper">
+              <textarea 
+                id="msgInput" 
+                class="form-textarea" 
+                placeholder="Paste suspicious SMS, WhatsApp message, or notice here (English, Hindi, Hinglish, Kannada)..."
+              ></textarea>
+            </div>
+            <div class="example-pills">
+              <span class="pill-label">Try Examples:</span>
+              <button class="pill-btn" onclick="fillExample('msg', 'digital-arrest')">Digital Arrest Scam</button>
+              <button class="pill-btn" onclick="fillExample('msg', 'otp-fraud')">OTP / KYC Update</button>
+              <button class="pill-btn" onclick="fillExample('msg', 'legit-bank')">Legit Transaction Alert</button>
+            </div>
+            <div class="input-error-msg" id="msgError">Please enter message text before analyzing.</div>
+          </div>
+
+          <div class="form-footer">
+            <div class="offline-notice">
+              <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                <rect x="3" y="11" width="18" height="11" rx="2" ry="2"></rect>
+                <path d="M7 11V7a5 5 0 0 1 10 0v4"></path>
+              </svg>
+              <span>Processed locally in memory. Nothing is retained or stored.</span>
+            </div>
+            <button class="btn btn-primary btn-analyze" id="btnAnalyzeMsg" onclick="handleAnalyzeMessage()">
+              <span class="spinner"></span>
+              <span>Analyze Message</span>
+            </button>
+          </div>
+        </div>
+
+        <!-- TAB 2: URL ONLY -->
+        <div class="tab-panel" id="tab-url">
+          <div class="form-group">
+            <div class="form-label-row">
+              <label class="form-label" for="urlInput">
+                Website Link / URL
+              </label>
+            </div>
+            <div class="input-wrapper">
+              <svg class="input-icon" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                <circle cx="12" cy="12" r="10"></circle>
+                <line x1="2" y1="12" x2="22" y2="12"></line>
+                <path d="M12 2a15.3 15.3 0 0 1 4 10 15.3 15.3 0 0 1-4 10 15.3 15.3 0 0 1-4-10 15.3 15.3 0 0 1 4-10z"></path>
+              </svg>
+              <input 
+                type="text" 
+                id="urlInput" 
+                class="form-input" 
+                placeholder="e.g. http://sbi-kyc-update.xyz/login or https://incometax.gov.in"
+              >
+            </div>
+            <div class="example-pills">
+              <span class="pill-label">Try Examples:</span>
+              <button class="pill-btn" onclick="fillExample('url', 'phish-sbi')">SBI Phishing Clone</button>
+              <button class="pill-btn" onclick="fillExample('url', 'ip-host')">Suspicious Raw IP</button>
+              <button class="pill-btn" onclick="fillExample('url', 'legit-gov')">Official Govt Portal</button>
+            </div>
+            <div class="input-error-msg" id="urlError">Please enter a web address to evaluate.</div>
+          </div>
+
+          <div class="form-footer">
+            <div class="offline-notice">
+              <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                <circle cx="12" cy="12" r="10"></circle>
+                <line x1="4.93" y1="4.93" x2="19.07" y2="19.07"></line>
+              </svg>
+              <span>Safe inspection: links are parsed as text and NEVER visited or resolved.</span>
+            </div>
+            <button class="btn btn-primary btn-analyze" id="btnAnalyzeUrl" onclick="handleAnalyzeUrl()">
+              <span class="spinner"></span>
+              <span>Analyze URL</span>
+            </button>
+          </div>
+        </div>
+
+        <!-- TAB 3: COMBINED -->
+        <div class="tab-panel" id="tab-combined">
+          <div class="form-group">
+            <div class="form-label-row">
+              <label class="form-label" for="combinedMsg">Message Content</label>
+            </div>
+            <div class="textarea-wrapper">
+              <textarea 
+                id="combinedMsg" 
+                class="form-textarea" 
+                style="min-height: 100px;" 
+                placeholder="Message mentioning a transaction, KYC block, or emergency action..."
+              ></textarea>
+            </div>
+          </div>
+
+          <div class="form-group">
+            <div class="form-label-row">
+              <label class="form-label" for="combinedUrl">Accompanying Web Address</label>
+            </div>
+            <div class="input-wrapper">
+              <svg class="input-icon" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                <path d="M10 13a5 5 0 0 0 7.54.54l3-3a5 5 0 0 0-7.07-7.07l-1.72 1.71"></path>
+                <path d="M14 11a5 5 0 0 0-7.54-.54l-3 3a5 5 0 0 0 7.07 7.07l1.71-1.71"></path>
+              </svg>
+              <input 
+                type="text" 
+                id="combinedUrl" 
+                class="form-input" 
+                placeholder="Link extracted or linked in the message..."
+              >
+            </div>
+            <div class="example-pills">
+              <span class="pill-label">Try Examples:</span>
+              <button class="pill-btn" onclick="fillExample('combined', 'electricity-fraud')">Electricity Bill Scam + Phishing Link</button>
+              <button class="pill-btn" onclick="fillExample('combined', 'safe-msg-bad-link')">Benign Text + Malicious Link (Conservative Test)</button>
+            </div>
+            <div class="input-error-msg" id="combinedError">Provide at least message text or a web link to evaluate.</div>
+          </div>
+
+          <div class="form-footer">
+            <div class="offline-notice">
+              <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                <polygon points="12 2 2 7 12 12 22 7 12 2"></polygon>
+              </svg>
+              <span>Unified hybrid risk engine: evaluates text + link with risk-conservative weighting.</span>
+            </div>
+            <button class="btn btn-primary btn-analyze" id="btnAnalyzeCombined" onclick="handleAnalyzeCombined()">
+              <span class="spinner"></span>
+              <span>Analyze Both</span>
+            </button>
+          </div>
+        </div>
+      </div>
+
+      <!-- ====================================================================
+           RESULTS PANEL
+           ==================================================================== -->
+      <div class="results-wrapper" id="resultsWrapper">
+        <div class="results-card">
+          <!-- Summary Header -->
+          <div class="result-summary-grid">
+            <!-- Score Gauge -->
+            <div class="score-gauge-box">
+              <svg class="gauge-svg" viewBox="0 0 160 160">
+                <circle class="gauge-bg" cx="80" cy="80" r="70" />
+                <circle class="gauge-progress" id="gaugeProgress" cx="80" cy="80" r="70" />
+              </svg>
+              <div class="gauge-text-group">
+                <div class="score-number" id="resultScore">0</div>
+                <div class="score-max">/ 100 RISK</div>
+              </div>
+            </div>
+
+            <!-- Summary Text -->
+            <div class="summary-text-box">
+              <div class="category-badge-row">
+                <div class="category-badge low" id="categoryBadge">
+                  <span id="badgeText">Low Risk</span>
+                </div>
+                <div class="mode-label" id="resultModeLabel">Hybrid Risk Engine</div>
+              </div>
+              <h3 class="result-headline" id="resultHeadline">Analysis Complete</h3>
+              <p class="result-disclaimer">
+                The risk score is a heuristic indicator based on detection signals. It is not a statistical probability of fraud.
+              </p>
+            </div>
+          </div>
+
+          <!-- Detection Reasons -->
+          <div class="results-section-title">
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+              <circle cx="12" cy="12" r="10"></circle>
+              <line x1="12" y1="8" x2="12" y2="12"></line>
+              <line x1="12" y1="16" x2="12.01" y2="16"></line>
+            </svg>
+            Detection Indicators & Evidence
+          </div>
+          <div class="reasons-list" id="reasonsList">
+            <!-- Injected via JavaScript -->
+          </div>
+
+          <!-- Safety Recommendations -->
+          <div class="results-section-title" id="recTitleRow">
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+              <path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/>
+            </svg>
+            Recommended Safety Actions
+          </div>
+          <div class="recommendations-grid" id="recommendationsList">
+            <!-- Injected via JavaScript -->
+          </div>
+
+          <!-- Technical Breakdown Subpanels (Message / URL) -->
+          <div class="telemetry-grid" id="telemetrySection">
+            <!-- Injected via JavaScript based on returned payloads -->
+          </div>
+
+          <div class="results-action-row">
+            <button class="btn btn-secondary" onclick="resetWorkspace()">
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                <polyline points="1 4 1 10 7 10"></polyline>
+                <path d="M3.51 15a9 9 0 1 0 2.13-9.36L1 10"></path>
+              </svg>
+              Perform Another Analysis
+            </button>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ========================================================================
+       AWARENESS SECTION
+       ======================================================================== -->
+  <section class="awareness-section" id="awareness">
+    <div class="container">
+      <div class="section-header">
+        <div class="section-eyebrow">Cyber Literacy & Fraud Defense</div>
+        <h2 class="section-title">CyberShield Awareness Hub</h2>
+        <p class="section-desc">
+          Automated analysis works best when paired with personal vigilance. Explore these five core security topics to protect yourself and your family from emerging cyber extortion and online financial fraud.
+        </p>
+      </div>
+
+      <div class="awareness-wrapper">
+        <!-- TOPIC E: REPORTING CYBERCRIME IN INDIA (PROMINENT EMERGENCY CARD) -->
+        <div class="emergency-report-card">
+          <div class="emergency-grid">
+            <div>
+              <div class="emergency-badge">
+                <span class="pulse-red"></span>
+                National Emergency Response — India
+              </div>
+              <h3 class="emergency-title">Victim of Cyber Fraud? Report Immediately</h3>
+              <p class="emergency-desc">
+                If you have transferred funds, disclosed banking credentials, or clicked a suspicious link under coercion, report the incident immediately. Faster reporting can improve the chances of law enforcement and nodal banks intervening to freeze stolen funds in transit before fraudsters withdraw them.
+              </p>
+              <div class="golden-hour-note">
+                <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                  <circle cx="12" cy="12" r="10"></circle>
+                  <polyline points="12 6 12 12 16 14"></polyline>
+                </svg>
+                <span>Report financial cyber fraud immediately—early reporting significantly improves the likelihood of freezing transactions and recovering funds.</span>
+              </div>
+            </div>
+
+            <div class="emergency-actions-box">
+              <a href="tel:1930" class="helpline-dial-btn">
+                <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2">
+                  <path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72 12.84 12.84 0 0 0 .7 2.81 2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45 12.84 12.84 0 0 0 2.81.7A2 2 0 0 1 22 16.92z"></path>
+                </svg>
+                <span>Call 1930 (Toll-Free)</span>
+              </a>
+              <a href="https://cybercrime.gov.in" target="_blank" rel="noopener noreferrer" class="helpline-portal-btn">
+                <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                  <path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"></path>
+                  <polyline points="15 3 21 3 21 9"></polyline>
+                  <line x1="10" y1="14" x2="21" y2="3"></line>
+                </svg>
+                <span>cybercrime.gov.in</span>
+              </a>
+              <div class="action-subtext">Citizen Financial Cyber Fraud Reporting System</div>
+            </div>
+          </div>
+        </div>
+
+        <!-- 4 EDUCATIONAL TOPIC ACCORDIONS -->
+        <div class="topics-accordion">
+
+          <!-- TOPIC A: DIGITAL ARREST SCAMS -->
+          <div class="topic-item active">
+            <div class="topic-header">
+              <div class="topic-header-left">
+                <div class="topic-icon">
+                  <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                    <rect x="2" y="3" width="20" height="14" rx="2" ry="2"></rect>
+                    <line x1="8" y1="21" x2="16" y2="21"></line>
+                    <line x1="12" y1="17" x2="12" y2="21"></line>
+                  </svg>
+                </div>
+                <div class="topic-title-group">
+                  <h3>Digital Arrest Scams (Cyber Extortion) <span class="topic-badge">Critical Alert</span></h3>
+                  <div class="topic-subtitle">Impersonation of Police, CBI, ED, customs and court officials over video calls</div>
+                </div>
+              </div>
+              <svg class="topic-chevron" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                <polyline points="6 9 12 15 18 9"></polyline>
+              </svg>
+            </div>
+            <div class="topic-content">
+              <p>
+                <strong>What is a "Digital Arrest"?</strong> Organized cyber syndicates call victims pretending to be officers from the Telecom Regulatory Authority of India (TRAI), state police, Central Bureau of Investigation (CBI), Enforcement Directorate (ED), or Customs. They allege that your mobile number or Aadhaar has been linked to illegal drug trafficking (e.g. a seized FedEx/DHL parcel), money laundering, or national security offenses.
+              </p>
+
+              <div class="alert-callout critical">
+                <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                  <path d="M10.29 3.86L1.82 18a2 2 0 0 0 1.71 3h16.94a2 2 0 0 0 1.71-3L13.71 3.86a2 2 0 0 0-3.42 0z"></path>
+                  <line x1="12" y1="9" x2="12" y2="13"></line>
+                  <line x1="12" y1="17" x2="12.01" y2="17"></line>
+                </svg>
+                <div>
+                  <strong>Crucial Legal Reality:</strong> "There is no legal procedure called digital arrest in India. Genuine law enforcement agencies do not conduct arrests through video calls or demand money to settle cases."
+                </div>
+              </div>
+
+              <div class="topic-grid">
+                <div class="topic-box">
+                  <div class="topic-box-title warning">
+                    <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"/><line x1="12" y1="8" x2="12" y2="12"/><line x1="12" y1="16" x2="12.01" y2="16"/></svg>
+                    Common Scammer Tactics
+                  </div>
+                  <ul class="topic-list warning">
+                    <li>Sending forged arrest warrants and Supreme Court notices bearing official government logos.</li>
+                    <li>Forcing you onto Skype, WhatsApp, or Google Meet with a fake police station background and uniformed actors.</li>
+                    <li>Demanding you stay continuously on camera ("do not disconnect, do not tell your family or lawyer").</li>
+                    <li>Instructing you to liquidate fixed deposits, mutual funds, or bank balances into an "RBI verification account" or "safe government account".</li>
+                  </ul>
+                </div>
+
+                <div class="topic-box">
+                  <div class="topic-box-title action">
+                    <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="20 6 9 17 4 12"/></svg>
+                    What You Should Do
+                  </div>
+                  <ul class="topic-list action">
+                    <li><strong>Disconnect the call immediately.</strong> Never remain on camera under threats or psychological pressure.</li>
+                    <li><strong>Do not transfer any money.</strong> The Reserve Bank of India does not maintain individual "safe clearance accounts".</li>
+                    <li><strong>Inform your family or trusted friends</strong> right away to break the psychological isolation.</li>
+                    <li><strong>Report the caller's phone number</strong> and call details immediately to 1930 or at cybercrime.gov.in.</li>
+                  </ul>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <!-- TOPIC B: PHISHING AND SMISHING -->
+          <div class="topic-item">
+            <div class="topic-header">
+              <div class="topic-header-left">
+                <div class="topic-icon">
+                  <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                    <path d="M10 13a5 5 0 0 0 7.54.54l3-3a5 5 0 0 0-7.07-7.07l-1.72 1.71"></path>
+                    <path d="M14 11a5 5 0 0 0-7.54-.54l-3 3a5 5 0 0 0 7.07 7.07l1.71-1.71"></path>
+                  </svg>
+                </div>
+                <div class="topic-title-group">
+                  <h3>Phishing & Smishing (SMS Fraud) <span class="topic-badge">High Frequency</span></h3>
+                  <div class="topic-subtitle">Deceptive bank notices, courier payment links, and fake job lures</div>
+                </div>
+              </div>
+              <svg class="topic-chevron" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                <polyline points="6 9 12 15 18 9"></polyline>
+              </svg>
+            </div>
+            <div class="topic-content">
+              <p>
+                <strong>Phishing</strong> is the fraudulent practice of sending emails or messages purporting to be from reputable companies in order to induce individuals to reveal personal information, such as passwords and credit card numbers. <strong>Smishing</strong> is phishing conducted via SMS text messages. Scammers craft realistic messages designed to induce panic or greed, driving victims to counterfeit web pages.
+              </p>
+
+              <div class="topic-grid">
+                <div class="topic-box">
+                  <div class="topic-box-title warning">
+                    <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"/><line x1="12" y1="8" x2="12" y2="12"/><line x1="12" y1="16" x2="12.01" y2="16"/></svg>
+                    Top Phishing Pretexts in India
+                  </div>
+                  <ul class="topic-list warning">
+                    <li><strong>Bank / KYC Expiry:</strong> "Your SBI/HDFC netbanking has been blocked. Update PAN/Aadhaar at sbi-kyc-update.xyz to restore access."</li>
+                    <li><strong>Electricity Disconnection:</strong> "Your power supply will be disconnected tonight at 9:30 PM due to unpaid bill. Call our executive immediately."</li>
+                    <li><strong>Parcel Delivery Address Problem:</strong> "India Post / BlueDart: Your package could not be delivered due to missing address. Pay ₹25 re-delivery charge."</li>
+                    <li><strong>Fake Work-from-Home Jobs:</strong> "Earn ₹3,000–₹8,000 daily by rating Google Maps places or subscribing to YouTube channels."</li>
+                  </ul>
+                </div>
+
+                <div class="topic-box">
+                  <div class="topic-box-title action">
+                    <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="20 6 9 17 4 12"/></svg>
+                    How to Recognize & Defend
+                  </div>
+                  <ul class="topic-list action">
+                    <li><strong>Scrutinize the domain name:</strong> Scammers use `.xyz`, `.top`, `.online`, or hyphens (`hdfc-bank-verify.com`) instead of the official domain (`hdfcbank.com`).</li>
+                    <li><strong>Do not click links in SMS:</strong> Always access your bank or courier service by typing the verified URL directly into your browser or opening the official app.</li>
+                    <li><strong>Beware of artificial urgency:</strong> Phrases like "within 2 hours" or "account will be terminated tonight" are engineered to prevent rational verification.</li>
+                    <li><strong>Government services end in .gov.in:</strong> While `.gov.in` and `.nic.in` are important indicators reserved for Indian government bodies, always verify official portals through trusted government sources and official notifications rather than relying solely on the domain suffix.</li>
+                  </ul>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <!-- TOPIC C: MALICIOUS APPLICATIONS AND APK SAFETY -->
+          <div class="topic-item">
+            <div class="topic-header">
+              <div class="topic-header-left">
+                <div class="topic-icon">
+                  <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                    <rect x="5" y="2" width="14" height="20" rx="2" ry="2"></rect>
+                    <line x1="12" y1="18" x2="12.01" y2="18"></line>
+                  </svg>
+                </div>
+                <div class="topic-title-group">
+                  <h3>Malicious Applications & APK Safety <span class="topic-badge">Device Security</span></h3>
+                  <div class="topic-subtitle">Side-loaded Trojan packages, fake banking apps, and accessibility service abuse</div>
+                </div>
+              </div>
+              <svg class="topic-chevron" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                <polyline points="6 9 12 15 18 9"></polyline>
+              </svg>
+            </div>
+            <div class="topic-content">
+              <p>
+                An <strong>APK (Android Package Kit)</strong> is an installer file for Android. While official apps are vetted and installed through the Google Play Store, scammers distribute dangerous `.apk` files directly through WhatsApp chats, Telegram channels, SMS links, or malicious websites. Once installed, these trojans can completely compromise your smartphone.
+              </p>
+
+              <div class="alert-callout info">
+                <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                  <circle cx="12" cy="12" r="10"></circle>
+                  <line x1="12" y1="16" x2="12" y2="12"></line>
+                  <line x1="12" y1="8" x2="12.01" y2="8"></line>
+                </svg>
+                <div>
+                  <strong>Architecture Note:</strong> CyberShield Lite is an intelligent message text and URL analyzer; it does not scan binary APK application packages. Treat all unsolicited APK files sent over messaging platforms as hazardous.
+                </div>
+              </div>
+
+              <div class="topic-grid">
+                <div class="topic-box">
+                  <div class="topic-box-title warning">
+                    <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"/><line x1="12" y1="8" x2="12" y2="12"/><line x1="12" y1="16" x2="12.01" y2="16"/></svg>
+                    How Malicious APKs Compromise Devices
+                  </div>
+                  <ul class="topic-list warning">
+                    <li><strong>Disguised file names:</strong> Shared under innocent names like "PM-Yojana.apk", "SBI-Rewards.apk", "Electricity-Bill.apk", or "Police-Summons.apk".</li>
+                    <li><strong>SMS interception:</strong> Requests permission to receive and read SMS, silently forwarding your two-factor OTPs to criminal servers.</li>
+                    <li><strong>Accessibility Service abuse:</strong> Hijacks Android accessibility to log passwords, capture keystrokes, and click buttons without your permission.</li>
+                    <li><strong>Misuse of remote-access tools:</strong> Applications such as AnyDesk, TeamViewer, QuickSupport, or RustDesk are legitimate remote-support and screen-sharing tools; however, scammers frequently manipulate victims into installing them to observe your screen in real time while you enter confidential MPINs, passwords, or card numbers.</li>
+                  </ul>
+                </div>
+
+                <div class="topic-box">
+                  <div class="topic-box-title action">
+                    <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="20 6 9 17 4 12"/></svg>
+                    What to Do if You Installed an APK
+                  </div>
+                  <ul class="topic-list action">
+                    <li><strong>Turn on Airplane Mode immediately:</strong> Disconnecting from Wi-Fi and mobile data cuts off the attacker's remote connection.</li>
+                    <li><strong>Uninstall the rogue application:</strong> Go to <em>Settings &gt; Apps &gt; All Apps</em>, find the unrecognized app, and tap Uninstall.</li>
+                    <li><strong>Revoke Device Admin privileges:</strong> If the app cannot be uninstalled, go to <em>Settings &gt; Security &gt; Device Administrators</em> and revoke its status.</li>
+                    <li><strong>Alert your bank &amp; change credentials:</strong> From a secondary, secure device, contact your bank to freeze netbanking and reset all passwords.</li>
+                  </ul>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <!-- TOPIC D: OTP, UPI AND BANKING SAFETY -->
+          <div class="topic-item">
+            <div class="topic-header">
+              <div class="topic-header-left">
+                <div class="topic-icon">
+                  <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                    <rect x="3" y="11" width="18" height="11" rx="2" ry="2"></rect>
+                    <path d="M7 11V7a5 5 0 0 1 10 0v4"></path>
+                  </svg>
+                </div>
+                <div class="topic-title-group">
+                  <h3>OTP, UPI &amp; Digital Banking Safety <span class="topic-badge">Financial Defense</span></h3>
+                  <div class="topic-subtitle">The golden rules of UPI transactions, PIN secrecy, and card protection</div>
+                </div>
+              </div>
+              <svg class="topic-chevron" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                <polyline points="6 9 12 15 18 9"></polyline>
+              </svg>
+            </div>
+            <div class="topic-content">
+              <p>
+                Unified Payments Interface (UPI) and digital banking have made transactions instant, but fraudsters frequently exploit misunderstandings about how UPI payments operate.
+              </p>
+
+              <div class="alert-callout critical">
+                <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                  <circle cx="12" cy="12" r="10"></circle>
+                  <line x1="12" y1="8" x2="12" y2="12"></line>
+                  <line x1="12" y1="16" x2="12.01" y2="16"></line>
+                </svg>
+                <div>
+                  <strong>The Golden Rule of UPI:</strong> "A UPI PIN is used EXCLUSIVELY to authorise payments (send money), NEVER to receive money or refunds. You NEVER need to enter your PIN or scan a QR code to receive a transfer."
+                </div>
+              </div>
+
+              <div class="topic-grid">
+                <div class="topic-box">
+                  <div class="topic-box-title warning">
+                    <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"/><line x1="12" y1="8" x2="12" y2="12"/><line x1="12" y1="16" x2="12.01" y2="16"/></svg>
+                    Common Banking Traps
+                  </div>
+                  <ul class="topic-list warning">
+                    <li><strong>Collect Request Scams:</strong> Scammers send a "Collect Request" via Google Pay, PhonePe, or Paytm claiming it is a refund or cashback, telling you to enter your PIN to accept. Doing so debits your account immediately.</li>
+                    <li><strong>QR Code Deception:</strong> Fraudsters send a QR code claiming "scan this to get ₹5,000 lottery". Scanning a QR code only debits money from your account.</li>
+                    <li><strong>Accidental Transfer Scam:</strong> "I accidentally sent ₹20,000 to your Google Pay. Please send it back." Check your official bank statement before responding.</li>
+                    <li><strong>Caller asking for OTP/CVV:</strong> No genuine bank official, manager, or security executive will ever ask for your OTP or 3-digit CVV.</li>
+                  </ul>
+                </div>
+
+                <div class="topic-box">
+                  <div class="topic-box-title action">
+                    <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="20 6 9 17 4 12"/></svg>
+                    Safe Banking Hygiene
+                  </div>
+                  <ul class="topic-list action">
+                    <li><strong>Set daily UPI transaction limits:</strong> Keep your daily UPI limit lower (e.g. ₹5,000 or ₹10,000) inside your bank app to contain exposure.</li>
+                    <li><strong>Never install remote-access tools at a stranger's request:</strong> Legitimate applications like AnyDesk or TeamViewer should never be installed or opened during a call with an unknown person asking you to share your screen.</li>
+                    <li><strong>If credentials were disclosed:</strong> Immediately use your banking app to block debit/credit cards and disable UPI services, then dial 1930.</li>
+                  </ul>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <!-- TOPIC E (DETAILED): REPORTING PROCEDURES & EVIDENCE PRESERVATION -->
+          <div class="topic-item">
+            <div class="topic-header">
+              <div class="topic-header-left">
+                <div class="topic-icon">
+                  <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                    <path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"></path>
+                    <polyline points="14 2 14 8 20 8"></polyline>
+                    <line x1="16" y1="13" x2="8" y2="13"></line>
+                    <line x1="16" y1="17" x2="8" y2="17"></line>
+                    <polyline points="10 9 9 9 8 9"></polyline>
+                  </svg>
+                </div>
+                <div class="topic-title-group">
+                  <h3>Evidence Preservation &amp; Law Enforcement Reporting <span class="topic-badge">Official Guide</span></h3>
+                  <div class="topic-subtitle">How to report incidents, what documentation to preserve, and official channels</div>
+                </div>
+              </div>
+              <svg class="topic-chevron" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                <polyline points="6 9 12 15 18 9"></polyline>
+              </svg>
+            </div>
+            <div class="topic-content">
+              <p>
+                When reporting financial cyber fraud to authorities, having complete, uncorrupted digital evidence drastically increases the likelihood of freezing the stolen money and assisting police investigations.
+              </p>
+
+              <div class="topic-grid">
+                <div class="topic-box">
+                  <div class="topic-box-title info">
+                    <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"></path><polyline points="14 2 14 8 20 8"></polyline></svg>
+                    Critical Evidence Checklist
+                  </div>
+                  <ul class="topic-list">
+                    <li><strong>Transaction Reference Numbers:</strong> 12-digit UPI UTR number, IMPS/NEFT reference, or Bank Transaction Reference (RRN).</li>
+                    <li><strong>Full Screenshots:</strong> Capture uncropped screenshots of SMS messages, WhatsApp chats, payment debit confirmation screens, and call logs.</li>
+                    <li><strong>Caller Identification:</strong> Preserve the exact phone numbers, WhatsApp profile screenshots, and email addresses used by fraudsters.</li>
+                    <li><strong>Web Addresses:</strong> Record the exact URL / link address received (copy as text without visiting).</li>
+                  </ul>
+                </div>
+
+                <div class="topic-box">
+                  <div class="topic-box-title action">
+                    <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="20 6 9 17 4 12"/></svg>
+                    Step-by-Step Reporting Pathway
+                  </div>
+                  <ul class="topic-list action">
+                    <li><strong>Step 1:</strong> Call <strong>1930</strong> immediately. Provide the operator with your bank name, account number, transaction UTR, and fraud amount.</li>
+                    <li><strong>Step 2:</strong> Contact your bank's 24x7 fraud prevention cell to report unauthorized debit and request a hotlist on compromised cards/netbanking.</li>
+                    <li><strong>Step 3:</strong> File an online complaint at <strong>https://cybercrime.gov.in</strong> under "Report Financial Fraud" to generate an official acknowledgment number.</li>
+                    <li><strong>Step 4:</strong> Submit a copy of the acknowledgment letter to your nearest police station's Cyber Crime Cell.</li>
+                  </ul>
+                </div>
+              </div>
+            </div>
+          </div>
+
+        </div>
+      </div>
+    </div>
+  </section>
+
+
+  <!-- ========================================================================
+       FOOTER
+       ======================================================================== -->
+  <footer class="footer">
+    <div class="container">
+      <div class="footer-content">
+        <div>
+          <div class="brand-title" style="margin-bottom: 6px;">
+            <span>CyberShield</span> Lite
+          </div>
+          <div>Intelligent scam detection & cyber awareness engine for India.</div>
+        </div>
+        <div>
+          <span>National Cyber Crime Helpline: <strong>1930</strong> | <strong>cybercrime.gov.in</strong></span>
+        </div>
+      </div>
+      <div class="footer-disclaimer">
+        Disclaimer: CyberShield Lite provides automated heuristic decision-support. Model classifications and rule heuristics are educational risk indicators and may produce false positives or false negatives. Always verify suspicious communications directly with official organizations.
+      </div>
+    </div>
+  </footer>
+
+  <!-- ========================================================================
+       JAVASCRIPT: CLIENT INTERACTION & API INTEGRATION
+       ======================================================================== -->
+  <script>
+    // Automatically detect API host (works when served by FastAPI or opened locally)
+    const API_BASE = window.location.origin.startsWith('http') ? window.location.origin : 'http://127.0.0.1:8000';
+
+    // Elements
+    const navLinks = document.getElementById('navLinks');
+    const menuToggle = document.getElementById('menuToggle');
+    const msgInput = document.getElementById('msgInput');
+    const msgCounter = document.getElementById('msgCounter');
+    const urlInput = document.getElementById('urlInput');
+    const combinedMsg = document.getElementById('combinedMsg');
+    const combinedUrl = document.getElementById('combinedUrl');
+    const resultsWrapper = document.getElementById('resultsWrapper');
+
+    // Mobile nav toggle
+    menuToggle.addEventListener('click', () => {
+      navLinks.classList.toggle('mobile-open');
+    });
+
+    // Character counter
+    msgInput.addEventListener('input', () => {
+      msgCounter.textContent = `${msgInput.value.length} / 5000`;
+    });
+
+    // Tab Navigation
+    const tabBtns = document.querySelectorAll('.tab-btn');
+    const tabPanels = document.querySelectorAll('.tab-panel');
+
+    tabBtns.forEach(btn => {
+      btn.addEventListener('click', () => {
+        const targetTab = btn.getAttribute('data-tab');
+        tabBtns.forEach(b => b.classList.remove('active'));
+        tabPanels.forEach(p => p.classList.remove('active'));
+        btn.classList.add('active');
+        document.getElementById(`tab-${targetTab}`).classList.add('active');
+        hideErrors();
+      });
+    });
+
+    function hideErrors() {
+      document.querySelectorAll('.input-error-msg').forEach(el => el.classList.remove('visible'));
+    }
+
+    // Pre-canned examples for testing and demonstration
+    const EXAMPLES = {
+      msg: {
+        'digital-arrest': "This is Inspector Sharma from CBI Cyber Cell. Your Aadhaar is linked to a money laundering consignment in Mumbai. You are under digital arrest. Remain on this video call and do not disconnect.",
+        'otp-fraud': "Dear customer, your bank account XX4821 will be suspended today due to pending KYC. Share the OTP received to verify immediately.",
+        'legit-bank': "Your OTP for login is 483920. Do not share it with anyone. Valid for 10 minutes."
+      },
+      url: {
+        'phish-sbi': "http://sbi-kyc-update.xyz/login",
+        'ip-host': "http://192.168.10.5/verify/account",
+        'legit-gov': "https://www.incometax.gov.in/iec/foportal/"
+      },
+      combined: {
+        'electricity-fraud': {
+          text: "Dear consumer, your electricity power will be disconnected tonight at 9:30 PM because previous month bill was not updated. Immediately call 9876543210 or update bill.",
+          url: "http://sbi-kyc-update.xyz/login"
+        },
+        'safe-msg-bad-link': {
+          text: "Dinner at 8 tonight? Mom is making biryani.",
+          url: "http://sbi-kyc-update.xyz/login"
+        }
+      }
+    };
+
+    function fillExample(type, key) {
+      hideErrors();
+      if (type === 'msg') {
+        msgInput.value = EXAMPLES.msg[key] || '';
+        msgCounter.textContent = `${msgInput.value.length} / 5000`;
+      } else if (type === 'url') {
+        urlInput.value = EXAMPLES.url[key] || '';
+      } else if (type === 'combined') {
+        const c = EXAMPLES.combined[key];
+        if (c) {
+          combinedMsg.value = c.text;
+          combinedUrl.value = c.url;
+        }
+      }
+    }
+
+    // API Call Wrappers
+    async function postJSON(endpoint, payload) {
+      const url = `${API_BASE}${endpoint}`;
+      const res = await fetch(url, {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify(payload)
+      });
+      if (!res.ok) {
+        const errorData = await res.json().catch(() => ({}));
+        throw new Error(errorData.detail || `Server returned error (${res.status})`);
+      }
+      return await res.json();
+    }
+
+    // Mode 1: Message Only (calls POST /analyze/message)
+    async function handleAnalyzeMessage() {
+      const text = msgInput.value.trim();
+      if (!text) {
+        document.getElementById('msgError').classList.add('visible');
+        return;
+      }
+      hideErrors();
+      const btn = document.getElementById('btnAnalyzeMsg');
+      btn.classList.add('loading');
+
+      try {
+        const data = await postJSON('/analyze/message', { text });
+        renderMessageOnlyResult(data);
+      } catch (err) {
+        alert(`Analysis failed: ${err.message}. Ensure the FastAPI server is running at ${API_BASE}`);
+      } finally {
+        btn.classList.remove('loading');
+      }
+    }
+
+    // Mode 2: URL Only (calls POST /analyze/url)
+    async function handleAnalyzeUrl() {
+      const url = urlInput.value.trim();
+      if (!url) {
+        document.getElementById('urlError').classList.add('visible');
+        return;
+      }
+      hideErrors();
+      const btn = document.getElementById('btnAnalyzeUrl');
+      btn.classList.add('loading');
+
+      try {
+        const data = await postJSON('/analyze/url', { url });
+        renderUrlOnlyResult(data);
+      } catch (err) {
+        alert(`Analysis failed: ${err.message}. Ensure the FastAPI server is running at ${API_BASE}`);
+      } finally {
+        btn.classList.remove('loading');
+      }
+    }
+
+    // Mode 3: Combined (calls POST /analyze)
+    async function handleAnalyzeCombined() {
+      const text = combinedMsg.value.trim();
+      const url = combinedUrl.value.trim();
+      if (!text && !url) {
+        document.getElementById('combinedError').classList.add('visible');
+        return;
+      }
+      hideErrors();
+      const btn = document.getElementById('btnAnalyzeCombined');
+      btn.classList.add('loading');
+
+      try {
+        const payload = {};
+        if (text) payload.text = text;
+        if (url) payload.url = url;
+        const data = await postJSON('/analyze', payload);
+        renderHybridResult(data);
+      } catch (err) {
+        alert(`Analysis failed: ${err.message}. Ensure the FastAPI server is running at ${API_BASE}`);
+      } finally {
+        btn.classList.remove('loading');
+      }
+    }
+
+    // Gauge Animator: 440 circumference
+    function updateGauge(score, category) {
+      const gauge = document.getElementById('gaugeProgress');
+      const scoreNum = document.getElementById('resultScore');
+      const badge = document.getElementById('categoryBadge');
+      const badgeText = document.getElementById('badgeText');
+
+      const maxOffset = 440;
+      const progress = Math.min(100, Math.max(0, score));
+      const targetOffset = maxOffset - (progress / 100) * maxOffset;
+
+      gauge.style.strokeDashoffset = targetOffset;
+      scoreNum.textContent = score.toFixed(1);
+
+      badge.className = 'category-badge';
+      if (category === 'High') {
+        badge.classList.add('high');
+        badgeText.textContent = 'High Risk';
+        gauge.style.stroke = 'var(--risk-high)';
+      } else if (category === 'Medium') {
+        badge.classList.add('medium');
+        badgeText.textContent = 'Medium Risk';
+        gauge.style.stroke = 'var(--risk-med)';
+      } else {
+        badge.classList.add('low');
+        badgeText.textContent = 'Low Risk';
+        gauge.style.stroke = 'var(--risk-low)';
+      }
+    }
+
+    function renderReasons(reasons) {
+      const list = document.getElementById('reasonsList');
+      list.innerHTML = '';
+      if (!reasons || reasons.length === 0) {
+        list.innerHTML = `
+          <div class="reason-item safe">
+            <svg class="reason-icon" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+              <path d="M22 11.08V12a10 10 0 1 1-5.93-9.14"></path>
+              <polyline points="22 4 12 14.01 9 11.01"></polyline>
+            </svg>
+            <span>No specific malicious patterns or indicators were detected.</span>
+          </div>`;
+        return;
+      }
+      reasons.forEach(r => {
+        const item = document.createElement('div');
+        item.className = 'reason-item';
+        item.innerHTML = `
+          <svg class="reason-icon" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+            <path d="m21.73 18-8-14a2 2 0 0 0-3.48 0l-8 14A2 2 0 0 0 4 21h16a2 2 0 0 0 1.73-3Z"></path>
+            <line x1="12" y1="9" x2="12" y2="13"></line>
+            <line x1="12" y1="17" x2="12.01" y2="17"></line>
+          </svg>
+          <span>${escapeHTML(r)}</span>`;
+        list.appendChild(item);
+      });
+    }
+
+    function renderRecommendations(recommendations) {
+      const list = document.getElementById('recommendationsList');
+      const title = document.getElementById('recTitleRow');
+      list.innerHTML = '';
+
+      if (!recommendations || recommendations.length === 0) {
+        title.style.display = 'none';
+        list.style.display = 'none';
+        return;
+      }
+      title.style.display = 'flex';
+      list.style.display = 'grid';
+
+      recommendations.forEach(rec => {
+        const isHelpline = rec.includes('1930') || rec.includes('cybercrime.gov.in');
+        const card = document.createElement('div');
+        card.className = `rec-card ${isHelpline ? 'helpline' : ''}`;
+        card.innerHTML = `
+          <svg class="rec-icon" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+            ${isHelpline ? '<path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72 12.84 12.84 0 0 0 .7 2.81 2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45 12.84 12.84 0 0 0 2.81.7A2 2 0 0 1 22 16.92z"></path>' : '<path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/>'}
+          </svg>
+          <div>${escapeHTML(rec)}</div>`;
+        list.appendChild(card);
+      });
+    }
+
+    // Sub-system Telemetry Cards
+    function renderTelemetry(msgData, urlData) {
+      const section = document.getElementById('telemetrySection');
+      section.innerHTML = '';
+      if (!msgData && !urlData) {
+        section.style.display = 'none';
+        return;
+      }
+      section.style.display = 'grid';
+
+      if (msgData) {
+        const mCard = document.createElement('div');
+        mCard.className = `telemetry-card ${!urlData ? 'full-width' : ''}`;
+        const termsHtml = (msgData.top_terms || []).map(t => `<span class="tag-chip">${escapeHTML(t)}</span>`).join('');
+        mCard.innerHTML = `
+          <div class="telemetry-title">
+            <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"></path></svg>
+            Message Detection Telemetry
+          </div>
+          <div class="metric-row">
+            <span class="metric-name">Message Score (0–1)</span>
+            <span class="metric-val">${(msgData.message_score ?? 0).toFixed(4)}</span>
+          </div>
+          <div class="metric-row">
+            <span class="metric-name">ML Probability</span>
+            <span class="metric-val">${msgData.ml_prob !== null ? (msgData.ml_prob).toFixed(4) : 'N/A'}</span>
+          </div>
+          <div class="metric-row">
+            <span class="metric-name">Heuristic Rule Score</span>
+            <span class="metric-val">${(msgData.rule_score ?? 0).toFixed(4)}</span>
+          </div>
+          <div class="metric-row">
+            <span class="metric-name">Classified Threat Category</span>
+            <span class="metric-val" style="color:var(--cyan-bright);">${escapeHTML(msgData.category || 'None / Neutral')}</span>
+          </div>
+          ${termsHtml ? `<div style="margin-top:10px;"><span class="stat-label">Model Indicator Terms:</span><div class="tag-chips">${termsHtml}</div></div>` : ''}
+        `;
+        section.appendChild(mCard);
+      }
+
+      if (urlData) {
+        const uCard = document.createElement('div');
+        uCard.className = `telemetry-card ${!msgData ? 'full-width' : ''}`;
+        const feats = urlData.domain_features || {};
+        uCard.innerHTML = `
+          <div class="telemetry-title">
+            <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M10 13a5 5 0 0 0 7.54.54l3-3a5 5 0 0 0-7.07-7.07l-1.72 1.71"></path></svg>
+            URL Inspection Telemetry
+          </div>
+          <div class="metric-row">
+            <span class="metric-name">URL Score (0–1)</span>
+            <span class="metric-val">${(urlData.url_score ?? 0).toFixed(4)}</span>
+          </div>
+          <div class="metric-row">
+            <span class="metric-name">Registered Domain</span>
+            <span class="metric-val" style="color:var(--cyan-bright);">${escapeHTML(urlData.registered_domain || 'Unresolved')}</span>
+          </div>
+          <div class="metric-row">
+            <span class="metric-name">Domain ML Probability</span>
+            <span class="metric-val">${urlData.ml_prob !== null ? (urlData.ml_prob).toFixed(4) : 'N/A'}</span>
+          </div>
+          <div class="metric-row">
+            <span class="metric-name">Domain Entropy / Length</span>
+            <span class="metric-val">${feats.entropy ? feats.entropy.toFixed(2) : '0'} / ${feats.domain_length || 0}</span>
+          </div>
+          <div class="metric-row">
+            <span class="metric-name">Suspicious TLD Flag</span>
+            <span class="metric-val">${feats.suspicious_tld ? 'Yes (Elevated)' : 'No'}</span>
+          </div>
+        `;
+        section.appendChild(uCard);
+      }
+    }
+
+    // Renderer for Mode 1: Message Only
+    function renderMessageOnlyResult(data) {
+      const score100 = (data.message_score || 0) * 100;
+      const cat = score100 >= 70 ? 'High' : (score100 >= 40 ? 'Medium' : 'Low');
+
+      document.getElementById('resultModeLabel').textContent = 'Message Classifier';
+      document.getElementById('resultHeadline').textContent = `${cat} Risk Message Detected`;
+
+      updateGauge(score100, cat);
+      renderReasons(data.reasons || []);
+
+      // Default recommendations based on score and category
+      const recs = [];
+      if (cat === 'High') {
+        recs.push("Do not respond to the sender, click links, or proceed with any requested actions.");
+        recs.push("Never share OTPs, passwords, UPI PINs, bank details, or personal identity documents.");
+        recs.push("If you suspect fraud or lost money, call 1930 immediately or visit https://cybercrime.gov.in.");
+      } else if (cat === 'Medium') {
+        recs.push("Exercise caution. Verify the sender's identity through official, independent contact channels.");
+        recs.push("If you suspect fraud, report to 1930 or visit https://cybercrime.gov.in.");
+      } else {
+        recs.push("No immediate threat detected. Always verify unsolicited messages before sharing personal information.");
+      }
+      renderRecommendations(recs);
+      renderTelemetry(data, null);
+
+      showResults();
+    }
+
+    // Renderer for Mode 2: URL Only
+    function renderUrlOnlyResult(data) {
+      const score100 = (data.url_score || 0) * 100;
+      const cat = score100 >= 70 ? 'High' : (score100 >= 40 ? 'Medium' : 'Low');
+
+      document.getElementById('resultModeLabel').textContent = 'URL Domain Analyzer';
+      document.getElementById('resultHeadline').textContent = `${cat} Risk Web Address Detected`;
+
+      updateGauge(score100, cat);
+      renderReasons(data.reasons || []);
+
+      const recs = [];
+      if (cat === 'High') {
+        recs.push("Do not navigate to this address or enter credentials, credit card info, or personal data.");
+        recs.push("If this link claims to be your bank or service provider, access the site only via bookmarks or official apps.");
+        recs.push("Report phishing links immediately to 1930 or https://cybercrime.gov.in.");
+      } else if (cat === 'Medium') {
+        recs.push("Verify the domain name carefully. Check for misspelled letters, abnormal hyphenation, or unusual extensions.");
+      } else {
+        recs.push("No domain anomalies flagged. Ensure you are browsing over HTTPS before logging in.");
+      }
+      renderRecommendations(recs);
+      renderTelemetry(null, data);
+
+      showResults();
+    }
+
+    // Renderer for Mode 3: Combined Hybrid
+    function renderHybridResult(data) {
+      document.getElementById('resultModeLabel').textContent = 'Unified Hybrid Risk Engine';
+      document.getElementById('resultHeadline').textContent = `${data.category} Overall Threat Assessment`;
+
+      updateGauge(data.final_score, data.category);
+      renderReasons(data.reasons || []);
+      renderRecommendations(data.recommendations || []);
+      renderTelemetry(data.message_analysis, data.url_analysis);
+
+      showResults();
+    }
+
+    function showResults() {
+      resultsWrapper.classList.add('visible');
+      resultsWrapper.scrollIntoView({ behavior: 'smooth', block: 'nearest' });
+    }
+
+    function resetWorkspace() {
+      resultsWrapper.classList.remove('visible');
+      window.scrollTo({ top: document.getElementById('analyze').offsetTop - 80, behavior: 'smooth' });
+    }
+
+    function escapeHTML(str) {
+      if (!str) return '';
+      return String(str)
+        .replace(/&/g, '&amp;')
+        .replace(/</g, '&lt;')
+        .replace(/>/g, '&gt;')
+        .replace(/"/g, '&quot;')
+        .replace(/'/g, '&#39;');
+    }
+
+    // Accordion Toggle for Educational Topics
+    document.querySelectorAll('.topic-header').forEach(header => {
+      header.addEventListener('click', () => {
+        const item = header.closest('.topic-item');
+        item.classList.toggle('active');
+      });
+    });
+  </script>
+</body>
+</html>
