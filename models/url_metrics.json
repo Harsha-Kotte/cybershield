@@ -1,0 +1,51 @@
+{
+  "train_size": 7404,
+  "test_size": 1852,
+  "systems": {
+    "ml_only (prob>=0.50)": {
+      "precision": 0.7282,
+      "recall": 0.5961,
+      "f1": 0.6556,
+      "fpr": 0.2225,
+      "n": 1852,
+      "tp": 552,
+      "fp": 206,
+      "tn": 720,
+      "fn": 374
+    },
+    "rules_only, domain only (>=0.40)": {
+      "precision": 0.6667,
+      "recall": 0.0022,
+      "f1": 0.0043,
+      "fpr": 0.0011,
+      "n": 1852,
+      "tp": 2,
+      "fp": 1,
+      "tn": 925,
+      "fn": 924
+    },
+    "combined, domain only (0.6ml+0.4rules>=0.50)": {
+      "precision": 0.9104,
+      "recall": 0.351,
+      "f1": 0.5066,
+      "fpr": 0.0346,
+      "n": 1852,
+      "tp": 325,
+      "fp": 32,
+      "tn": 894,
+      "fn": 601
+    },
+    "rules_only, FULL URL (BIASED: see note)": {
+      "precision": 0.9545,
+      "recall": 0.0227,
+      "f1": 0.0443,
+      "fpr": 0.0011,
+      "n": 1852,
+      "tp": 21,
+      "fp": 1,
+      "tn": 925,
+      "fn": 905
+    }
+  },
+  "phishing_domains_removed_popular": 549
+}
