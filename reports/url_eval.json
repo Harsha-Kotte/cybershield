@@ -1,0 +1,1425 @@
+{
+  "timestamp": "2026-11-29T23:45:24.330306",
+  "baseline_reproduction": {
+    "reproduced_exact": true,
+    "train_size": 7404,
+    "test_size": 1852,
+    "systems": {
+      "ml_only (prob>=0.50)": {
+        "precision": 0.7282,
+        "recall": 0.5961,
+        "f1": 0.6556,
+        "fpr": 0.2225,
+        "n": 1852,
+        "tp": 552,
+        "fp": 206,
+        "tn": 720,
+        "fn": 374,
+        "confidence_intervals_95": {
+          "precision": [
+            0.6955,
+            0.7587
+          ],
+          "recall": [
+            0.5642,
+            0.6273
+          ],
+          "fpr": [
+            0.1969,
+            0.2504
+          ]
+        },
+        "roc_auc": 0.7458,
+        "pr_auc": 0.7914,
+        "recall_at_fpr": {
+          "1%": {
+            "recall": 0.3099,
+            "threshold": 0.8638,
+            "achieved_fpr": 0.0097
+          },
+          "2%": {
+            "recall": 0.3283,
+            "threshold": 0.8473,
+            "achieved_fpr": 0.0194
+          },
+          "5%": {
+            "recall": 0.4006,
+            "threshold": 0.7458,
+            "achieved_fpr": 0.0486
+          }
+        },
+        "score_distribution": {
+          "phishing": {
+            "mean": 0.6318,
+            "std": 0.2753,
+            "p25": 0.3903,
+            "median": 0.6359,
+            "p75": 0.9159,
+            "p90": 0.9884,
+            "p95": 0.9981,
+            "p99": 1.0
+          },
+          "legitimate": {
+            "mean": 0.3941,
+            "std": 0.18,
+            "p25": 0.2744,
+            "median": 0.3738,
+            "p75": 0.4878,
+            "p90": 0.6495,
+            "p95": 0.7423,
+            "p99": 0.8629
+          }
+        }
+      },
+      "rules_only, domain only (>=0.40)": {
+        "precision": 0.6667,
+        "recall": 0.0022,
+        "f1": 0.0043,
+        "fpr": 0.0011,
+        "n": 1852,
+        "tp": 2,
+        "fp": 1,
+        "tn": 925,
+        "fn": 924,
+        "confidence_intervals_95": {
+          "precision": [
+            0.2077,
+            0.9385
+          ],
+          "recall": [
+            0.0006,
+            0.0078
+          ],
+          "fpr": [
+            0.0002,
+            0.0061
+          ]
+        },
+        "roc_auc": 0.5989,
+        "pr_auc": 0.5852,
+        "recall_at_fpr": {
+          "1%": {
+            "recall": 0.0292,
+            "threshold": 0.2,
+            "achieved_fpr": 0.0086
+          },
+          "2%": {
+            "recall": 0.0292,
+            "threshold": 0.2,
+            "achieved_fpr": 0.0086
+          },
+          "5%": {
+            "recall": 0.2322,
+            "threshold": 0.15,
+            "achieved_fpr": 0.0335
+          }
+        },
+        "score_distribution": {
+          "phishing": {
+            "mean": 0.0387,
+            "std": 0.075,
+            "p25": 0.0,
+            "median": 0.0,
+            "p75": 0.0,
+            "p90": 0.15,
+            "p95": 0.15,
+            "p99": 0.3
+          },
+          "legitimate": {
+            "mean": 0.0059,
+            "std": 0.0337,
+            "p25": 0.0,
+            "median": 0.0,
+            "p75": 0.0,
+            "p90": 0.0,
+            "p95": 0.0,
+            "p99": 0.15
+          }
+        }
+      },
+      "combined, domain only (0.6ml+0.4rules>=0.50)": {
+        "precision": 0.9104,
+        "recall": 0.351,
+        "f1": 0.5066,
+        "fpr": 0.0346,
+        "n": 1852,
+        "tp": 325,
+        "fp": 32,
+        "tn": 894,
+        "fn": 601,
+        "confidence_intervals_95": {
+          "precision": [
+            0.8762,
+            0.9358
+          ],
+          "recall": [
+            0.3209,
+            0.3823
+          ],
+          "fpr": [
+            0.0246,
+            0.0484
+          ]
+        },
+        "roc_auc": 0.7458,
+        "pr_auc": 0.7901,
+        "recall_at_fpr": {
+          "1%": {
+            "recall": 0.2862,
+            "threshold": 0.5556,
+            "achieved_fpr": 0.0086
+          },
+          "2%": {
+            "recall": 0.3294,
+            "threshold": 0.517,
+            "achieved_fpr": 0.0194
+          },
+          "5%": {
+            "recall": 0.3985,
+            "threshold": 0.4586,
+            "achieved_fpr": 0.0497
+          }
+        },
+        "score_distribution": {
+          "phishing": {
+            "mean": 0.3945,
+            "std": 0.1822,
+            "p25": 0.2353,
+            "median": 0.3856,
+            "p75": 0.5772,
+            "p90": 0.6488,
+            "p95": 0.6598,
+            "p99": 0.7004
+          },
+          "legitimate": {
+            "mean": 0.2388,
+            "std": 0.1116,
+            "p25": 0.1647,
+            "median": 0.2243,
+            "p75": 0.2932,
+            "p90": 0.3936,
+            "p95": 0.4583,
+            "p99": 0.5497
+          }
+        }
+      },
+      "rules_only, FULL URL (BIASED: see note)": {
+        "precision": 0.9545,
+        "recall": 0.0227,
+        "f1": 0.0443,
+        "fpr": 0.0011,
+        "n": 1852,
+        "tp": 21,
+        "fp": 1,
+        "tn": 925,
+        "fn": 905,
+        "confidence_intervals_95": {
+          "precision": [
+            0.782,
+            0.9919
+          ],
+          "recall": [
+            0.0149,
+            0.0344
+          ],
+          "fpr": [
+            0.0002,
+            0.0061
+          ]
+        },
+        "roc_auc": 0.7246,
+        "pr_auc": 0.7139,
+        "recall_at_fpr": {
+          "1%": {
+            "recall": 0.1976,
+            "threshold": 0.2,
+            "achieved_fpr": 0.0086
+          },
+          "2%": {
+            "recall": 0.1976,
+            "threshold": 0.2,
+            "achieved_fpr": 0.0086
+          },
+          "5%": {
+            "recall": 0.4838,
+            "threshold": 0.1,
+            "achieved_fpr": 0.0335
+          }
+        },
+        "score_distribution": {
+          "phishing": {
+            "mean": 0.0901,
+            "std": 0.1207,
+            "p25": 0.0,
+            "median": 0.0,
+            "p75": 0.15,
+            "p90": 0.25,
+            "p95": 0.2875,
+            "p99": 0.4875
+          },
+          "legitimate": {
+            "mean": 0.0059,
+            "std": 0.0337,
+            "p25": 0.0,
+            "median": 0.0,
+            "p75": 0.0,
+            "p90": 0.0,
+            "p95": 0.0,
+            "p99": 0.15
+          }
+        }
+      }
+    }
+  },
+  "grouped_evaluation_p1": {
+    "methodology": "5-Fold Grouped Cross-Validation grouped by domain-name skeleton (digits->0, collapse repeated chars, strip suffix).",
+    "unique_skeletons": 8545,
+    "out_of_fold_pooled": {
+      "ml_only (prob>=0.50)": {
+        "precision": 0.7322,
+        "recall": 0.5653,
+        "f1": 0.638,
+        "fpr": 0.2068,
+        "n": 9256,
+        "tp": 2616,
+        "fp": 957,
+        "tn": 3671,
+        "fn": 2012,
+        "confidence_intervals_95": {
+          "precision": [
+            0.7174,
+            0.7464
+          ],
+          "recall": [
+            0.5509,
+            0.5795
+          ],
+          "fpr": [
+            0.1954,
+            0.2187
+          ]
+        },
+        "roc_auc": 0.7232,
+        "pr_auc": 0.7664,
+        "recall_at_fpr": {
+          "1%": {
+            "recall": 0.2232,
+            "threshold": 0.9304,
+            "achieved_fpr": 0.0097
+          },
+          "2%": {
+            "recall": 0.2794,
+            "threshold": 0.8826,
+            "achieved_fpr": 0.0199
+          },
+          "5%": {
+            "recall": 0.3604,
+            "threshold": 0.7648,
+            "achieved_fpr": 0.0499
+          }
+        },
+        "score_distribution": {
+          "phishing": {
+            "mean": 0.6106,
+            "std": 0.2782,
+            "p25": 0.369,
+            "median": 0.5802,
+            "p75": 0.9088,
+            "p90": 0.9862,
+            "p95": 0.9974,
+            "p99": 1.0
+          },
+          "legitimate": {
+            "mean": 0.393,
+            "std": 0.183,
+            "p25": 0.2793,
+            "median": 0.3691,
+            "p75": 0.4725,
+            "p90": 0.6532,
+            "p95": 0.7635,
+            "p99": 0.9295
+          }
+        }
+      },
+      "rules_only, domain only (>=0.40)": {
+        "precision": 0.8519,
+        "recall": 0.005,
+        "f1": 0.0099,
+        "fpr": 0.0009,
+        "n": 9256,
+        "tp": 23,
+        "fp": 4,
+        "tn": 4624,
+        "fn": 4605,
+        "confidence_intervals_95": {
+          "precision": [
+            0.6752,
+            0.9408
+          ],
+          "recall": [
+            0.0033,
+            0.0074
+          ],
+          "fpr": [
+            0.0003,
+            0.0022
+          ]
+        },
+        "roc_auc": 0.5994,
+        "pr_auc": 0.5877,
+        "recall_at_fpr": {
+          "1%": {
+            "recall": 0.0272,
+            "threshold": 0.2,
+            "achieved_fpr": 0.0063
+          },
+          "2%": {
+            "recall": 0.0272,
+            "threshold": 0.2,
+            "achieved_fpr": 0.0063
+          },
+          "5%": {
+            "recall": 0.231,
+            "threshold": 0.15,
+            "achieved_fpr": 0.0318
+          }
+        },
+        "score_distribution": {
+          "phishing": {
+            "mean": 0.0389,
+            "std": 0.0772,
+            "p25": 0.0,
+            "median": 0.0,
+            "p75": 0.0,
+            "p90": 0.15,
+            "p95": 0.15,
+            "p99": 0.3
+          },
+          "legitimate": {
+            "mean": 0.0053,
+            "std": 0.0309,
+            "p25": 0.0,
+            "median": 0.0,
+            "p75": 0.0,
+            "p90": 0.0,
+            "p95": 0.0,
+            "p99": 0.15
+          }
+        }
+      },
+      "combined, domain only (0.6ml+0.4rules>=0.50)": {
+        "precision": 0.9051,
+        "recall": 0.336,
+        "f1": 0.4901,
+        "fpr": 0.0352,
+        "n": 9256,
+        "tp": 1555,
+        "fp": 163,
+        "tn": 4465,
+        "fn": 3073,
+        "confidence_intervals_95": {
+          "precision": [
+            0.8903,
+            0.9181
+          ],
+          "recall": [
+            0.3225,
+            0.3497
+          ],
+          "fpr": [
+            0.0303,
+            0.0409
+          ]
+        },
+        "roc_auc": 0.725,
+        "pr_auc": 0.7684,
+        "recall_at_fpr": {
+          "1%": {
+            "recall": 0.2027,
+            "threshold": 0.5898,
+            "achieved_fpr": 0.0099
+          },
+          "2%": {
+            "recall": 0.2902,
+            "threshold": 0.5367,
+            "achieved_fpr": 0.0199
+          },
+          "5%": {
+            "recall": 0.3686,
+            "threshold": 0.4722,
+            "achieved_fpr": 0.0499
+          }
+        },
+        "score_distribution": {
+          "phishing": {
+            "mean": 0.3819,
+            "std": 0.1837,
+            "p25": 0.2221,
+            "median": 0.3551,
+            "p75": 0.5672,
+            "p90": 0.6431,
+            "p95": 0.6583,
+            "p99": 0.66
+          },
+          "legitimate": {
+            "mean": 0.2379,
+            "std": 0.1135,
+            "p25": 0.1677,
+            "median": 0.2218,
+            "p75": 0.2851,
+            "p90": 0.3965,
+            "p95": 0.4722,
+            "p99": 0.5896
+          }
+        }
+      },
+      "rules_only, FULL URL (BIASED: see note)": {
+        "precision": 0.9608,
+        "recall": 0.0212,
+        "f1": 0.0414,
+        "fpr": 0.0009,
+        "n": 9256,
+        "tp": 98,
+        "fp": 4,
+        "tn": 4624,
+        "fn": 4530,
+        "confidence_intervals_95": {
+          "precision": [
+            0.9035,
+            0.9846
+          ],
+          "recall": [
+            0.0174,
+            0.0257
+          ],
+          "fpr": [
+            0.0003,
+            0.0022
+          ]
+        },
+        "roc_auc": 0.7278,
+        "pr_auc": 0.7198,
+        "recall_at_fpr": {
+          "1%": {
+            "recall": 0.212,
+            "threshold": 0.2,
+            "achieved_fpr": 0.0063
+          },
+          "2%": {
+            "recall": 0.212,
+            "threshold": 0.2,
+            "achieved_fpr": 0.0063
+          },
+          "5%": {
+            "recall": 0.4873,
+            "threshold": 0.1,
+            "achieved_fpr": 0.0318
+          }
+        },
+        "score_distribution": {
+          "phishing": {
+            "mean": 0.091,
+            "std": 0.1169,
+            "p25": 0.0,
+            "median": 0.0,
+            "p75": 0.15,
+            "p90": 0.25,
+            "p95": 0.3,
+            "p99": 0.45
+          },
+          "legitimate": {
+            "mean": 0.0053,
+            "std": 0.0309,
+            "p25": 0.0,
+            "median": 0.0,
+            "p75": 0.0,
+            "p90": 0.0,
+            "p95": 0.0,
+            "p99": 0.15
+          }
+        }
+      }
+    },
+    "fold_summary": {
+      "ml_only (prob>=0.50)": {
+        "mean_f1": 0.6379,
+        "std_f1": 0.0085,
+        "mean_precision": 0.7325,
+        "mean_recall": 0.5656,
+        "mean_fpr": 0.2064
+      },
+      "rules_only, domain only (>=0.40)": {
+        "mean_f1": 0.0099,
+        "std_f1": 0.0039,
+        "mean_precision": 0.8762,
+        "mean_recall": 0.005,
+        "mean_fpr": 0.0009
+      },
+      "combined, domain only (0.6ml+0.4rules>=0.50)": {
+        "mean_f1": 0.49,
+        "std_f1": 0.0203,
+        "mean_precision": 0.9054,
+        "mean_recall": 0.3363,
+        "mean_fpr": 0.0352
+      },
+      "rules_only, FULL URL (BIASED: see note)": {
+        "mean_f1": 0.0417,
+        "std_f1": 0.0242,
+        "mean_precision": 0.9492,
+        "mean_recall": 0.0215,
+        "mean_fpr": 0.0009
+      }
+    }
+  },
+  "time_ordered_evaluation_p2": {
+    "methodology": "Chronological split on PhishTank submission_time: oldest 80% train, newest 20% test with disjoint Tranco sampling.",
+    "train_period": {
+      "start": "2017-03-12 16:10:50+00:00",
+      "end": "2026-11-16 08:02:09+00:00",
+      "n_phish": 3702
+    },
+    "test_period": {
+      "start": "2026-11-16 08:30:22+00:00",
+      "end": "2026-11-28 17:35:58+00:00",
+      "n_phish": 926
+    },
+    "systems": {
+      "ml_only (prob>=0.50)": {
+        "precision": 0.7812,
+        "recall": 0.7711,
+        "f1": 0.7761,
+        "fpr": 0.216,
+        "n": 1852,
+        "tp": 714,
+        "fp": 200,
+        "tn": 726,
+        "fn": 212,
+        "confidence_intervals_95": {
+          "precision": [
+            0.7532,
+            0.8068
+          ],
+          "recall": [
+            0.7429,
+            0.797
+          ],
+          "fpr": [
+            0.1907,
+            0.2436
+          ]
+        },
+        "roc_auc": 0.843,
+        "pr_auc": 0.8726,
+        "recall_at_fpr": {
+          "1%": {
+            "recall": 0.3434,
+            "threshold": 0.921,
+            "achieved_fpr": 0.0097
+          },
+          "2%": {
+            "recall": 0.459,
+            "threshold": 0.8707,
+            "achieved_fpr": 0.0194
+          },
+          "5%": {
+            "recall": 0.567,
+            "threshold": 0.7709,
+            "achieved_fpr": 0.0497
+          }
+        },
+        "score_distribution": {
+          "phishing": {
+            "mean": 0.7381,
+            "std": 0.2521,
+            "p25": 0.5262,
+            "median": 0.8433,
+            "p75": 0.9622,
+            "p90": 0.9938,
+            "p95": 0.9994,
+            "p99": 1.0
+          },
+          "legitimate": {
+            "mean": 0.4045,
+            "std": 0.1735,
+            "p25": 0.2878,
+            "median": 0.3872,
+            "p75": 0.48,
+            "p90": 0.6344,
+            "p95": 0.768,
+            "p99": 0.9193
+          }
+        }
+      },
+      "rules_only, domain only (>=0.40)": {
+        "precision": 0.7692,
+        "recall": 0.0108,
+        "f1": 0.0213,
+        "fpr": 0.0032,
+        "n": 1852,
+        "tp": 10,
+        "fp": 3,
+        "tn": 923,
+        "fn": 916,
+        "confidence_intervals_95": {
+          "precision": [
+            0.4974,
+            0.9182
+          ],
+          "recall": [
+            0.0059,
+            0.0198
+          ],
+          "fpr": [
+            0.0011,
+            0.0095
+          ]
+        },
+        "roc_auc": 0.6894,
+        "pr_auc": 0.6757,
+        "recall_at_fpr": {
+          "1%": {
+            "recall": 0.0313,
+            "threshold": 0.2,
+            "achieved_fpr": 0.0054
+          },
+          "2%": {
+            "recall": 0.0313,
+            "threshold": 0.2,
+            "achieved_fpr": 0.0054
+          },
+          "5%": {
+            "recall": 0.4104,
+            "threshold": 0.15,
+            "achieved_fpr": 0.0302
+          }
+        },
+        "score_distribution": {
+          "phishing": {
+            "mean": 0.0686,
+            "std": 0.0937,
+            "p25": 0.0,
+            "median": 0.0,
+            "p75": 0.15,
+            "p90": 0.15,
+            "p95": 0.15,
+            "p99": 0.425
+          },
+          "legitimate": {
+            "mean": 0.0056,
+            "std": 0.0356,
+            "p25": 0.0,
+            "median": 0.0,
+            "p75": 0.0,
+            "p90": 0.0,
+            "p95": 0.0,
+            "p99": 0.15
+          }
+        }
+      },
+      "combined, domain only (0.6ml+0.4rules>=0.50)": {
+        "precision": 0.9508,
+        "recall": 0.5421,
+        "f1": 0.6905,
+        "fpr": 0.0281,
+        "n": 1852,
+        "tp": 502,
+        "fp": 26,
+        "tn": 900,
+        "fn": 424,
+        "confidence_intervals_95": {
+          "precision": [
+            0.9288,
+            0.9662
+          ],
+          "recall": [
+            0.5099,
+            0.574
+          ],
+          "fpr": [
+            0.0192,
+            0.0408
+          ]
+        },
+        "roc_auc": 0.8469,
+        "pr_auc": 0.8767,
+        "recall_at_fpr": {
+          "1%": {
+            "recall": 0.405,
+            "threshold": 0.5688,
+            "achieved_fpr": 0.0097
+          },
+          "2%": {
+            "recall": 0.4914,
+            "threshold": 0.5321,
+            "achieved_fpr": 0.0194
+          },
+          "5%": {
+            "recall": 0.5767,
+            "threshold": 0.4723,
+            "achieved_fpr": 0.0486
+          }
+        },
+        "score_distribution": {
+          "phishing": {
+            "mean": 0.4703,
+            "std": 0.1716,
+            "p25": 0.3245,
+            "median": 0.5221,
+            "p75": 0.6151,
+            "p90": 0.6591,
+            "p95": 0.66,
+            "p99": 0.7155
+          },
+          "legitimate": {
+            "mean": 0.2449,
+            "std": 0.1077,
+            "p25": 0.1758,
+            "median": 0.2344,
+            "p75": 0.2885,
+            "p90": 0.3881,
+            "p95": 0.4707,
+            "p99": 0.5668
+          }
+        }
+      },
+      "rules_only, FULL URL (BIASED: see note)": {
+        "precision": 0.8846,
+        "recall": 0.0248,
+        "f1": 0.0483,
+        "fpr": 0.0032,
+        "n": 1852,
+        "tp": 23,
+        "fp": 3,
+        "tn": 923,
+        "fn": 903,
+        "confidence_intervals_95": {
+          "precision": [
+            0.7102,
+            0.96
+          ],
+          "recall": [
+            0.0166,
+            0.037
+          ],
+          "fpr": [
+            0.0011,
+            0.0095
+          ]
+        },
+        "roc_auc": 0.7532,
+        "pr_auc": 0.7417,
+        "recall_at_fpr": {
+          "1%": {
+            "recall": 0.2127,
+            "threshold": 0.2,
+            "achieved_fpr": 0.0054
+          },
+          "2%": {
+            "recall": 0.2127,
+            "threshold": 0.2,
+            "achieved_fpr": 0.0054
+          },
+          "5%": {
+            "recall": 0.5356,
+            "threshold": 0.1,
+            "achieved_fpr": 0.0302
+          }
+        },
+        "score_distribution": {
+          "phishing": {
+            "mean": 0.1036,
+            "std": 0.118,
+            "p25": 0.0,
+            "median": 0.1,
+            "p75": 0.15,
+            "p90": 0.25,
+            "p95": 0.25,
+            "p99": 0.4875
+          },
+          "legitimate": {
+            "mean": 0.0056,
+            "std": 0.0356,
+            "p25": 0.0,
+            "median": 0.0,
+            "p75": 0.0,
+            "p90": 0.0,
+            "p95": 0.0,
+            "p99": 0.15
+          }
+        }
+      }
+    }
+  },
+  "tranco_rank_bucket_fpr": {
+    "1-1,000 (Top popular)": {
+      "n": 997,
+      "ml_only_fp": 142,
+      "ml_only_fpr": 0.1424,
+      "rules_domain_fp": 37,
+      "rules_domain_fpr": 0.0371,
+      "combined_fp": 15,
+      "combined_fpr": 0.015
+    },
+    "1,001-10,000 (Very popular)": {
+      "n": 1000,
+      "ml_only_fp": 152,
+      "ml_only_fpr": 0.152,
+      "rules_domain_fp": 21,
+      "rules_domain_fpr": 0.021,
+      "combined_fp": 19,
+      "combined_fpr": 0.019
+    },
+    "10,001-100,000 (Mid-tier)": {
+      "n": 1000,
+      "ml_only_fp": 183,
+      "ml_only_fpr": 0.183,
+      "rules_domain_fp": 5,
+      "rules_domain_fpr": 0.005,
+      "combined_fp": 25,
+      "combined_fpr": 0.025
+    },
+    "100,001-1,000,000 (Long-tail)": {
+      "n": 1000,
+      "ml_only_fp": 199,
+      "ml_only_fpr": 0.199,
+      "rules_domain_fp": 2,
+      "rules_domain_fpr": 0.002,
+      "combined_fp": 22,
+      "combined_fpr": 0.022
+    }
+  },
+  "clean_looking_phishing": {
+    "definition": "Phishing domains with no hyphen, no digit, and zero domain-level heuristic rule hits.",
+    "n_clean_phishing": 444,
+    "total_test_phishing": 926,
+    "percentage_of_phishing": 47.95,
+    "ml_only_recall": 0.2815,
+    "rules_only_recall": 0.0,
+    "combined_recall": 0.0315
+  },
+  "popular_shared_hosting_phishing": {
+    "total_phishtank_urls": 42398,
+    "urls_on_popular_tranco_100k": 31258,
+    "percentage_urls_on_popular": 73.73,
+    "unique_domains_removed": 549,
+    "explanation": "Phishing hosted on Google Sites, GitHub Pages, Firebase, etc. Registered domains are legitimate; undetectable by domain-only models."
+  },
+  "brand_slices": [
+    {
+      "brand": "Allegro",
+      "sample_size": 184,
+      "detected": 166,
+      "recall": 0.9022
+    },
+    {
+      "brand": "Amazon.com",
+      "sample_size": 31,
+      "detected": 7,
+      "recall": 0.2258
+    },
+    {
+      "brand": "Internal Revenue Service",
+      "sample_size": 22,
+      "detected": 3,
+      "recall": 0.1364
+    }
+  ],
+  "tld_slices": [
+    {
+      "precision": 0.6977,
+      "recall": 0.0977,
+      "f1": 0.1714,
+      "fpr": 0.0323,
+      "n": 710,
+      "tp": 30,
+      "fp": 13,
+      "tn": 390,
+      "fn": 277,
+      "confidence_intervals_95": {
+        "precision": [
+          0.5489,
+          0.814
+        ],
+        "recall": [
+          0.0693,
+          0.1361
+        ],
+        "fpr": [
+          0.0189,
+          0.0544
+        ]
+      },
+      "tld": ".com",
+      "n_phish": 307,
+      "n_legit": 403
+    },
+    {
+      "precision": 1.0,
+      "recall": 1.0,
+      "f1": 1.0,
+      "fpr": 0.0,
+      "n": 63,
+      "tp": 63,
+      "fp": 0,
+      "tn": 0,
+      "fn": 0,
+      "confidence_intervals_95": {
+        "precision": [
+          0.9425,
+          1.0
+        ],
+        "recall": [
+          0.9425,
+          1.0
+        ],
+        "fpr": [
+          0.0,
+          0.0
+        ]
+      },
+      "tld": ".sbs",
+      "n_phish": 63,
+      "n_legit": 0
+    },
+    {
+      "precision": 0.0,
+      "recall": 0.0,
+      "f1": 0.0,
+      "fpr": 0.027,
+      "n": 50,
+      "tp": 0,
+      "fp": 1,
+      "tn": 36,
+      "fn": 13,
+      "confidence_intervals_95": {
+        "precision": [
+          0.0,
+          0.7935
+        ],
+        "recall": [
+          0.0,
+          0.2281
+        ],
+        "fpr": [
+          0.0048,
+          0.1382
+        ]
+      },
+      "tld": ".de",
+      "n_phish": 13,
+      "n_legit": 37
+    },
+    {
+      "precision": 0.0,
+      "recall": 0.0,
+      "f1": 0.0,
+      "fpr": 0.0312,
+      "n": 50,
+      "tp": 0,
+      "fp": 1,
+      "tn": 31,
+      "fn": 18,
+      "confidence_intervals_95": {
+        "precision": [
+          0.0,
+          0.7935
+        ],
+        "recall": [
+          0.0,
+          0.1759
+        ],
+        "fpr": [
+          0.0055,
+          0.1574
+        ]
+      },
+      "tld": ".org",
+      "n_phish": 18,
+      "n_legit": 32
+    },
+    {
+      "precision": 1.0,
+      "recall": 0.1538,
+      "f1": 0.2667,
+      "fpr": 0.0,
+      "n": 46,
+      "tp": 2,
+      "fp": 0,
+      "tn": 33,
+      "fn": 11,
+      "confidence_intervals_95": {
+        "precision": [
+          0.3424,
+          1.0
+        ],
+        "recall": [
+          0.0433,
+          0.4223
+        ],
+        "fpr": [
+          0.0,
+          0.1043
+        ]
+      },
+      "tld": ".net",
+      "n_phish": 13,
+      "n_legit": 33
+    },
+    {
+      "precision": 1.0,
+      "recall": 0.55,
+      "f1": 0.7097,
+      "fpr": 0.0,
+      "n": 43,
+      "tp": 22,
+      "fp": 0,
+      "tn": 3,
+      "fn": 18,
+      "confidence_intervals_95": {
+        "precision": [
+          0.8513,
+          1.0
+        ],
+        "recall": [
+          0.3983,
+          0.6929
+        ],
+        "fpr": [
+          0.0,
+          0.5615
+        ]
+      },
+      "tld": ".shop",
+      "n_phish": 40,
+      "n_legit": 3
+    },
+    {
+      "precision": 1.0,
+      "recall": 0.878,
+      "f1": 0.9351,
+      "fpr": 0.0,
+      "n": 41,
+      "tp": 36,
+      "fp": 0,
+      "tn": 0,
+      "fn": 5,
+      "confidence_intervals_95": {
+        "precision": [
+          0.9036,
+          1.0
+        ],
+        "recall": [
+          0.7446,
+          0.9468
+        ],
+        "fpr": [
+          0.0,
+          0.0
+        ]
+      },
+      "tld": ".cfd",
+      "n_phish": 41,
+      "n_legit": 0
+    },
+    {
+      "precision": 0.8919,
+      "recall": 0.9429,
+      "f1": 0.9167,
+      "fpr": 0.6667,
+      "n": 41,
+      "tp": 33,
+      "fp": 4,
+      "tn": 2,
+      "fn": 2,
+      "confidence_intervals_95": {
+        "precision": [
+          0.7529,
+          0.9571
+        ],
+        "recall": [
+          0.8139,
+          0.9842
+        ],
+        "fpr": [
+          0.3,
+          0.9032
+        ]
+      },
+      "tld": ".top",
+      "n_phish": 35,
+      "n_legit": 6
+    },
+    {
+      "precision": 0.0,
+      "recall": 0.0,
+      "f1": 0.0,
+      "fpr": 0.0,
+      "n": 39,
+      "tp": 0,
+      "fp": 0,
+      "tn": 34,
+      "fn": 5,
+      "confidence_intervals_95": {
+        "precision": [
+          0.0,
+          0.0
+        ],
+        "recall": [
+          0.0,
+          0.4345
+        ],
+        "fpr": [
+          0.0,
+          0.1015
+        ]
+      },
+      "tld": ".ru",
+      "n_phish": 5,
+      "n_legit": 34
+    },
+    {
+      "precision": 1.0,
+      "recall": 0.6429,
+      "f1": 0.7826,
+      "fpr": 0.0,
+      "n": 29,
+      "tp": 18,
+      "fp": 0,
+      "tn": 1,
+      "fn": 10,
+      "confidence_intervals_95": {
+        "precision": [
+          0.8241,
+          1.0
+        ],
+        "recall": [
+          0.4583,
+          0.7929
+        ],
+        "fpr": [
+          0.0,
+          0.7935
+        ]
+      },
+      "tld": ".pro",
+      "n_phish": 28,
+      "n_legit": 1
+    },
+    {
+      "precision": 0.0,
+      "recall": 0.0,
+      "f1": 0.0,
+      "fpr": 0.0,
+      "n": 28,
+      "tp": 0,
+      "fp": 0,
+      "tn": 22,
+      "fn": 6,
+      "confidence_intervals_95": {
+        "precision": [
+          0.0,
+          0.0
+        ],
+        "recall": [
+          0.0,
+          0.3903
+        ],
+        "fpr": [
+          0.0,
+          0.1487
+        ]
+      },
+      "tld": ".it",
+      "n_phish": 6,
+      "n_legit": 22
+    },
+    {
+      "precision": 1.0,
+      "recall": 0.2727,
+      "f1": 0.4286,
+      "fpr": 0.0,
+      "n": 26,
+      "tp": 3,
+      "fp": 0,
+      "tn": 15,
+      "fn": 8,
+      "confidence_intervals_95": {
+        "precision": [
+          0.4385,
+          1.0
+        ],
+        "recall": [
+          0.0975,
+          0.5656
+        ],
+        "fpr": [
+          0.0,
+          0.2039
+        ]
+      },
+      "tld": ".cc",
+      "n_phish": 11,
+      "n_legit": 15
+    }
+  ],
+  "per_rule_activations": [
+    {
+      "rule": "Suspicious TLD (.xyz, .top, etc.)",
+      "weight": 0.15,
+      "phishing_hits": 196,
+      "phishing_rate": 0.2117,
+      "legitimate_hits": 23,
+      "legitimate_rate": 0.0248
+    },
+    {
+      "rule": "Unencrypted HTTP scheme",
+      "weight": 0.1,
+      "phishing_hits": 195,
+      "phishing_rate": 0.2106,
+      "legitimate_hits": 0,
+      "legitimate_rate": 0.0
+    },
+    {
+      "rule": "URL length > 75 characters",
+      "weight": 0.1,
+      "phishing_hits": 106,
+      "phishing_rate": 0.1145,
+      "legitimate_hits": 0,
+      "legitimate_rate": 0.0
+    },
+    {
+      "rule": "Login/KYC/verify keywords",
+      "weight": 0.2,
+      "phishing_hits": 68,
+      "phishing_rate": 0.0734,
+      "legitimate_hits": 5,
+      "legitimate_rate": 0.0054
+    },
+    {
+      "rule": "Embedded redirect URL in path/query",
+      "weight": 0.15,
+      "phishing_hits": 19,
+      "phishing_rate": 0.0205,
+      "legitimate_hits": 0,
+      "legitimate_rate": 0.0
+    },
+    {
+      "rule": "3+ subdomains",
+      "weight": 0.15,
+      "phishing_hits": 8,
+      "phishing_rate": 0.0086,
+      "legitimate_hits": 0,
+      "legitimate_rate": 0.0
+    },
+    {
+      "rule": "Imitates recognized brand (SBI, HDFC, Google, etc.)",
+      "weight": 0.45,
+      "phishing_hits": 7,
+      "phishing_rate": 0.0076,
+      "legitimate_hits": 1,
+      "legitimate_rate": 0.0011
+    },
+    {
+      "rule": "Raw IP address host",
+      "weight": 0.3,
+      "phishing_hits": 6,
+      "phishing_rate": 0.0065,
+      "legitimate_hits": 0,
+      "legitimate_rate": 0.0
+    },
+    {
+      "rule": "Domain with 3+ hyphens",
+      "weight": 0.15,
+      "phishing_hits": 6,
+      "phishing_rate": 0.0065,
+      "legitimate_hits": 1,
+      "legitimate_rate": 0.0011
+    },
+    {
+      "rule": "Look-alike punycode (xn--)",
+      "weight": 0.2,
+      "phishing_hits": 2,
+      "phishing_rate": 0.0022,
+      "legitimate_hits": 2,
+      "legitimate_rate": 0.0022
+    },
+    {
+      "rule": "Contains '@' userinfo redirect",
+      "weight": 0.35,
+      "phishing_hits": 0,
+      "phishing_rate": 0.0,
+      "legitimate_hits": 0,
+      "legitimate_rate": 0.0
+    },
+    {
+      "rule": "Shortened link (bit.ly, etc.)",
+      "weight": 0.2,
+      "phishing_hits": 0,
+      "phishing_rate": 0.0,
+      "legitimate_hits": 0,
+      "legitimate_rate": 0.0
+    }
+  ],
+  "feature_importances": [
+    {
+      "feature": "suspicious_tld",
+      "mdi_importance": 0.1233,
+      "permutation_mean": 0.0397,
+      "permutation_std": 0.0033
+    },
+    {
+      "feature": "num_digits",
+      "mdi_importance": 0.1177,
+      "permutation_mean": 0.0352,
+      "permutation_std": 0.0036
+    },
+    {
+      "feature": "tld_length",
+      "mdi_importance": 0.1031,
+      "permutation_mean": 0.0316,
+      "permutation_std": 0.0056
+    },
+    {
+      "feature": "domain_length",
+      "mdi_importance": 0.1154,
+      "permutation_mean": 0.0258,
+      "permutation_std": 0.0084
+    },
+    {
+      "feature": "num_hyphens",
+      "mdi_importance": 0.0612,
+      "permutation_mean": 0.0146,
+      "permutation_std": 0.0037
+    },
+    {
+      "feature": "digit_ratio",
+      "mdi_importance": 0.0869,
+      "permutation_mean": 0.0003,
+      "permutation_std": 0.0037
+    },
+    {
+      "feature": "is_punycode",
+      "mdi_importance": 0.0008,
+      "permutation_mean": 0.0001,
+      "permutation_std": 0.0002
+    },
+    {
+      "feature": "is_ip",
+      "mdi_importance": 0.0005,
+      "permutation_mean": 0.0,
+      "permutation_std": 0.0
+    },
+    {
+      "feature": "entropy",
+      "mdi_importance": 0.2915,
+      "permutation_mean": -0.0017,
+      "permutation_std": 0.0055
+    },
+    {
+      "feature": "longest_label",
+      "mdi_importance": 0.0995,
+      "permutation_mean": -0.0033,
+      "permutation_std": 0.0035
+    }
+  ]
+}

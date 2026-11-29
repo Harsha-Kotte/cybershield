@@ -15,7 +15,12 @@ __pycache__/
 data/raw/*
 !data/raw/.gitkeep
 
+# Holdout private data - keep locally
+data/holdout/*
+!data/holdout/README.md
+
 # Temporary files
+reports/*predictions*.csv
 *.log
 .DS_Store
 Thumbs.db
